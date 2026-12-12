@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ekatva</title>
-<meta name="claude:search" content="Ekatva is an interactive digital Hindu temple website in ten Indian languages. Visitors ring the temple bell, wait in a virtual queue for Darshan, perform an Aarti by circling a flame around a glowing 3D divine sphere, toss flowers and make symbolic offerings with their name and birth star, hold to light a daily Jyothi on a Tree of Light, count a 108-bead japa mala, breathe with a guided light, and collect stamps. It looks like a temple at dusk in maroon, gold and saffron with a marigold toran.">
+<meta name="claude:search" content="Ekatva is an interactive digital Hindu temple website in ten Indian languages. Visitors ring the temple bell, wait in a virtual queue for Darshan, perform an Aarti by circling a flame around a glowing 3D divine sphere, toss flowers and make symbolic offerings with their name and birth star, hold to light a daily Jyothi that appears on a rotatable, zoomable 3D Tree of Light, count a 108-bead japa mala, breathe with a guided light, and collect stamps. It looks like a temple at dusk in maroon, gold and saffron with a marigold toran.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans:wght@400;600&family=Noto+Serif+Devanagari:wght@500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&display=swap" rel="stylesheet">
@@ -75,7 +75,7 @@ label{display:block;font-size:14px;color:var(--sand);margin-bottom:4px}
 .breathe{animation:br 7s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
 @keyframes br{50%{opacity:.7;transform:scale(1.06)}}
 .flick{animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
-@keyframes fl{to{transform:scaleY(1.18) scaleX(.9)}}
+@keyframes fl{0%{transform:scale(1,1) skewX(0)}30%{transform:scale(.94,1.1) skewX(3deg)}55%{transform:scale(1.04,.95) skewX(-2deg)}80%{transform:scale(.97,1.14) skewX(1.5deg)}100%{transform:scale(1,1.03) skewX(-1deg)}}
 .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .pill{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(160deg,rgba(94,18,32,.55),rgba(29,7,11,.2))}
 .pill:hover{border-color:var(--gold)}
@@ -152,7 +152,12 @@ label{display:block;font-size:14px;color:var(--sand);margin-bottom:4px}
 .check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--saffron)}
 /* tree */
 .treebox{position:relative;height:clamp(420px,64vh,640px);border-radius:22px;overflow:hidden;background:linear-gradient(#0b0208,#2a0b14 80%,#3a1410);border:1px solid var(--line)}
-.treebox svg{position:absolute;inset:0;width:100%;height:100%}
+.treebox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.treebox canvas:active{cursor:grabbing}
+.tctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px}
+.tctl .ib{background:rgba(15,3,6,.75);font-size:22px}
+#tFind{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap}
+.thint{position:absolute;left:14px;top:12px;margin:0;font-size:13px;color:var(--mute);max-width:60%;pointer-events:none}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:18px 0}
 .stat{border:1px solid var(--line);border-radius:14px;padding:14px}
 .stat b{display:block;font-family:Marcellus,serif;font-size:clamp(26px,3vw,34px);color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -244,7 +249,11 @@ h1::after{content:"";display:block;width:160px;height:18px;margin-top:12px;backg
    <ellipse rx="92" ry="22" fill="none" stroke="#f1d18a" stroke-opacity=".55" transform="rotate(-18)"/>
    <text y="16" text-anchor="middle" font-family="Noto Serif Devanagari,serif" font-size="46" fill="#8a3a12" fill-opacity=".55">ॐ</text>
   </g>
-  <path id="flameP" d="M0 0C-9 -8 -8 -22 0 -38C8 -22 9 -8 0 0Z" fill="url(#gFlame)"/>
+  <radialGradient id="gFlGlow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset=".6" stop-color="#ee7f2d" stop-opacity=".12"/><stop offset="1" stop-color="#ee7f2d" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gCore" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff2c0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+  <radialGradient id="gClay" cx="35%" cy="15%" r="85%"><stop offset="0" stop-color="#e8955a"/><stop offset=".5" stop-color="#ad5522"/><stop offset="1" stop-color="#4f1f0c"/></radialGradient>
+  <g id="flameP"><ellipse cy="-16" rx="20" ry="28" fill="url(#gFlGlow)"/><path d="M0 2C-10 -4 -10 -21 0 -40C10 -21 10 -4 0 2Z" fill="url(#gFlame)"/><path d="M0 0C-5 -4 -5 -13 0 -25C5 -13 5 -4 0 0Z" fill="url(#gCore)" opacity=".95"/><ellipse cy="-2" rx="3.4" ry="4.2" fill="#7fb2ff" opacity=".5"/><rect x="-.9" y="-2" width="1.8" height="5" rx=".9" fill="#2a1208"/></g>
+  <g id="diyaB"><ellipse cy="9" rx="15" ry="3" fill="#000" opacity=".35"/><path d="M-15 0Q-13 9 0 10Q13 9 15 0Q8 -3 0 -3Q-8 -3 -15 0Z" fill="url(#gClay)"/><path d="M11 -1L20 -4L14 3Z" fill="#b25a26"/><ellipse rx="15" ry="3.2" fill="none" stroke="#f0a060" stroke-width="1"/><ellipse rx="11" ry="2" fill="#3a1404"/><ellipse rx="7" ry="1" cy="-.3" fill="#ffd27a" opacity=".35"/><path d="M-11 4q4 4 9 4" stroke="#f6b880" stroke-opacity=".5" fill="none"/></g>
  </defs>
 </svg>
 
@@ -369,7 +378,11 @@ h1::after{content:"";display:block;width:160px;height:18px;margin-top:12px;backg
 <section class="view" data-view="tree"><div class="band"><div class="wrap">
  <h1>Anantha Jyothi Vriksham</h1>
  <p style="color:var(--sand)">Every Jyothi offered adds a light. The tree never resets; it only grows brighter.</p>
- <div class="treebox"><svg id="treeSvg" aria-label="The Tree of Light"></svg></div>
+ <div class="treebox" id="treeBox"><canvas id="treeCv" aria-label="The Tree of Light. Drag to turn it, scroll or pinch to zoom."></canvas>
+  <p class="thint">Drag to turn the tree · scroll or pinch to zoom</p>
+  <div class="tctl"><button class="ib" id="tzIn" aria-label="Zoom in">+</button><button class="ib" id="tzOut" aria-label="Zoom out">&minus;</button><button class="ib" id="tRot" aria-pressed="true" aria-label="Turn slowly on its own"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg></button><button class="ib" id="tReset" aria-label="Reset the view"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button></div>
+  <button class="btn" id="tFind">Find my Jyothi</button>
+ </div>
  <div class="stats" id="tStats"></div>
  <div id="tMile"></div>
  <h2 style="margin-top:28px">Words shared beneath the tree</h2>
@@ -523,6 +536,7 @@ jyothi:'<path d="M12 3c3 4 4 6 4 9a4 4 0 0 1-8 0c0-3 1-5 4-9zM7 21h10M9 17h6"/>'
 album:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
 dhyana:'<path d="M12 20c-5 0-9-3-9-6 3 0 6 1 9 4 3-3 6-4 9-4 0 3-4 6-9 6zM12 18c-2-3-2-8 0-12 2 4 2 9 0 12z"/>'};
 const icon=(k,sw=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">${IC[k]}</svg>`;
+const diya=(x,y,sc=1,d=0,lit=true)=>`<g transform="translate(${x} ${y}) scale(${sc})"><use href="#diyaB"/><g transform="translate(17 -3) scale(.9)"><use href="#flameP" class="flick" style="animation-delay:${d.toFixed(2)}s"${lit?'':' opacity="0"'}/></g></g>`;
 const PRIMARY=[['home','home'],['darshan','darshan'],['vazhipadu','vazhipadu'],['jyothi','jyothi'],['dhyana','dhyana'],['album','album']];
 
 /* ---------- sound (WebAudio, only after a tap) ---------- */
@@ -563,7 +577,7 @@ function renderNav(){
  mark();}
 function mark(){const v=cur();document.querySelectorAll('[data-h]').forEach(a=>{const on=a.dataset.h===v||(v==='tree'&&a.dataset.h==='jyothi');a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 const cur=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'home'};
-function route(){const v=cur();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.view===v));mark();window.scrollTo(0,0);if(v==='tree')requestAnimationFrame(drawTree)}
+function route(){const v=cur();document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.view===v));mark();window.scrollTo(0,0);if(v==='tree'&&T3.pendingFind){T3.pendingFind=false;setTimeout(findMine,700)}}
 addEventListener('hashchange',route);
 
 function applyLang(){
@@ -586,7 +600,9 @@ function homeScene(){
  let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
  const stars=Array.from({length:70},()=>`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*260).toFixed(0)}" r="${(rnd()*1.4+.4).toFixed(1)}" fill="#f1d18a" opacity="${(rnd()*.6+.2).toFixed(2)}"/>`).join('');
  const tiers=[0,1,2,3,4].map(i=>{const w=340-i*56,y=330-i*52,x=600-w/2;return `<rect x="${x}" y="${y-52}" width="${w}" height="52" fill="url(#gStone)"/><rect x="${x-8}" y="${y-56}" width="${w+16}" height="8" fill="#a86a2e"/>${Array.from({length:Math.max(2,Math.floor(w/44))},(_,j)=>`<rect x="${x+14+j*44}" y="${y-40}" width="18" height="28" rx="9" fill="#2a0b0f" opacity=".7"/>`).join('')}`}).join('');
- const lamp=(x)=>`<g transform="translate(${x} 0)"><rect x="-6" y="250" width="12" height="270" fill="url(#gBrass)"/>${[270,320,370,420].map((y,i)=>`<ellipse cx="0" cy="${y}" rx="${44-i*7}" ry="7" fill="url(#gBrass)"/>${[-1,1].map(s=>`<use href="#flameP" x="${s*(38-i*7)}" y="${y-2}" class="flick" style="animation-delay:${(i*.3+s*.2+.4).toFixed(1)}s"/>`).join('')}`).join('')}<ellipse cx="0" cy="522" rx="46" ry="10" fill="url(#gBrass)"/></g>`;
+ const lamp=(x)=>{let g=`<g transform="translate(${x} 0)"><ellipse cy="532" rx="64" ry="9" fill="#000" opacity=".45"/><path d="M-6 236h12l4 284h-20z" fill="url(#gBrass)"/><path d="M-2 240v278" stroke="#fff3cc" stroke-opacity=".35" stroke-width="2"/>`;
+  [262,310,358,406,454].forEach((y,i)=>{const w=20+i*8,n=i+2;g+=`<path d="M${-w} ${y}q${w} ${w*.42} ${2*w} 0z" fill="#6a3c14"/><ellipse cy="${y}" rx="${w}" ry="${(w*.2).toFixed(1)}" fill="url(#gBrass)"/><ellipse cy="${y-1}" rx="${w-3}" ry="${(w*.13).toFixed(1)}" fill="#7a4a18"/>`;for(let k=0;k<n;k++){const dx=-w+6+k*(2*w-12)/(n-1);g+=diya(dx-5,y-2,.62,(i*.37+k*.23+x/400)%1.9)}});
+  return g+`<path d="M0 206c8 9 8 22 0 32-8-10-8-23 0-32z" fill="url(#gBrass)"/>${diya(-6,236,.7,.5)}<path d="M-32 522h64l-11-16h-42z" fill="url(#gBrass)"/><ellipse cy="523" rx="36" ry="6" fill="#8a5a1f"/></g>`};
  $('#homeScene').innerHTML=`<rect width="1200" height="560" fill="#1d070b"/>${stars}
  <circle cx="600" cy="420" r="420" fill="url(#gHalo)" opacity=".5"/>
  <path d="M0 470 Q300 440 600 450 T1200 460 V560 H0z" fill="#2a0b11"/>
@@ -704,8 +720,8 @@ function altarBase(lit){return `<rect width="600" height="360" fill="none"/>
  <rect x="80" y="40" width="440" height="320" rx="220" fill="#24070d" stroke="#6b3a1e" stroke-width="3"/>
 
  <path d="M200 300h200l-20-26H220z" fill="url(#gBrass)"/><rect x="170" y="300" width="260" height="16" fill="#8a5a25"/>
- <g id="lampL" opacity="${lit?1:.35}"><ellipse cx="140" cy="310" rx="30" ry="7" fill="url(#gBrass)"/><use href="#flameP" x="140" y="306" class="flick" opacity="${lit?1:0}"/></g>
- <g id="lampR" opacity="${lit?1:.35}"><ellipse cx="460" cy="310" rx="30" ry="7" fill="url(#gBrass)"/><use href="#flameP" x="460" y="306" class="flick" opacity="${lit?1:0}"/></g>
+ <g id="lampL" opacity="${lit?1:.45}"><path d="M118 336h44l-8-12h-28z" fill="url(#gBrass)"/><rect x="137" y="314" width="6" height="12" fill="url(#gBrass)"/><ellipse cx="140" cy="314" rx="22" ry="5" fill="url(#gBrass)"/>${diya(134,310,1.2,.2,lit)}</g>
+ <g id="lampR" opacity="${lit?1:.45}"><path d="M438 336h44l-8-12h-28z" fill="url(#gBrass)"/><rect x="457" y="314" width="6" height="12" fill="url(#gBrass)"/><ellipse cx="460" cy="314" rx="22" ry="5" fill="url(#gBrass)"/>${diya(454,310,1.2,.7,lit)}</g>
  <g id="altarExtra"></g>`}
 function showV(){renderVlist();$('#altarSvg').innerHTML=altarBase(false);$('#fx').innerHTML='';
  $('#vT').textContent=vSel.n;$('#vD').textContent=vSel.d;$('#vSa').textContent=vSel.sa;$('#vTr').textContent=vSel.tr;$('#vM').textContent=vSel.m;
@@ -715,7 +731,7 @@ $('#vlist').addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowRigh
 function play(id){const fx=$('#fx'),ex=$('#altarExtra');fx.innerHTML='';
  if(id==='pushpanjali'){const cols=['#ee7f2d','#f6c64a','#e85a6a','#fff3e0'];for(let i=0;i<28;i++){const p=document.createElement('div');p.className='petal';p.style.left=(15+Math.random()*70)+'%';p.style.setProperty('--dx',((50-parseFloat(p.style.left))*3)+'px');p.style.setProperty('--dy',(290+Math.random()*30)+'px');p.style.animationDelay=(i*.09)+'s';p.innerHTML=`<svg viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="5" ry="9" fill="${cols[i%4]}"/></svg>`;fx.appendChild(p)}}
  if(id==='archana'||id==='sahasranama'){const st=$('#aStar').value,nm=id==='archana'?[$('#aName').value.trim(),...(st&&st!=='x'?[nkList(['en','bn','gu','pa'].includes(S.lang||'en')||['hi','mr'].includes(S.lang)?'sa':S.lang)[st]]:[]),'सर्वे भवन्तु सुखिनः','ॐ शान्तिः शान्तिः शान्तिः']:['विश्वम्','विष्णुः','वषट्कारः','भूतभव्यभवत्प्रभुः','भूतकृत्','भूतभृत्','भावः','भूतात्मा','भूतभावनः'];nm.forEach((w,i)=>setTimeout(()=>{fx.innerHTML='';const d=document.createElement('div');d.className='name';d.textContent=w;fx.appendChild(d);bell(700)},i*2100))}
- if(id==='deepam'||id==='special'){$('#lampL').setAttribute('opacity',1);$('#lampR').setAttribute('opacity',1);document.querySelectorAll('#altarSvg use[href="#flameP"]').forEach(u=>u.setAttribute('opacity',1));if(id==='special')ex.innerHTML=Array.from({length:9},(_,i)=>`<g opacity="0"><animate attributeName="opacity" to="1" begin="${i*.25}s" dur=".4s" fill="freeze"/><ellipse cx="${180+i*30}" cy="338" rx="9" ry="3" fill="url(#gBrass)"/><use href="#flameP" x="${180+i*30}" y="336" transform="scale(1)" class="flick"/></g>`).join('');else ex.innerHTML='<circle cx="300" cy="200" r="200" fill="url(#gHalo)" opacity="0"><animate attributeName="opacity" to=".9" dur="2.5s" fill="freeze"/></circle>'}
+ if(id==='deepam'||id==='special'){$('#lampL').setAttribute('opacity',1);$('#lampR').setAttribute('opacity',1);document.querySelectorAll('#altarSvg use[href="#flameP"]').forEach(u=>u.setAttribute('opacity',1));if(id==='special')ex.innerHTML=Array.from({length:9},(_,i)=>`<g opacity="0"><animate attributeName="opacity" to="1" begin="${i*.25}s" dur=".4s" fill="freeze"/>${diya(176+i*30,336,.8,i*.21)}</g>`).join('');else ex.innerHTML='<circle cx="300" cy="200" r="200" fill="url(#gHalo)" opacity="0"><animate attributeName="opacity" to=".9" dur="2.5s" fill="freeze"/></circle>'}
  if(id==='abhishekam'){ex.innerHTML='<path d="M276 20h48l-6 10a22 22 0 1 1-36 0z" fill="url(#gBrass)"/><rect x="290" y="12" width="20" height="8" fill="#8a5a25"/>';for(let i=0;i<26;i++){const d=document.createElement('div');d.className='drop';d.style.animationDelay=(i*.12)+'s';d.style.marginLeft=(-3+(Math.random()*8-4))+'px';fx.appendChild(d)}}
  if(id==='naivedyam'){const it=[['#fff8e8',255,'rice'],['#f1c27a',300,'payasam'],['#f6d34a',345,'banana']];ex.innerHTML='<path d="M150 330c60-34 240-34 300 0-60 22-240 22-300 0z" fill="#3c7a3a"/><path d="M160 330h280" stroke="#6aa85a"/>'+it.map(([c,x],i)=>`<g opacity="0"><animate attributeName="opacity" to="1" begin="${i*.7}s" dur=".6s" fill="freeze"/>${i===2?`<path d="M${x-18} 326q18 -26 36 -10" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/>`:`<ellipse cx="${x}" cy="322" rx="20" ry="10" fill="${c}"/>`}</g>`).join('')}
 }
@@ -728,16 +744,22 @@ $('#vGo').addEventListener('click',()=>{const nmV=$('#aName').value.trim(),stV=$
 const INT=['gratitude','peace','hope','remembrance'];let jInt='peace';
 function renderChips(){$('#jChips').innerHTML=INT.map(k=>`<button type="button" aria-pressed="${k===jInt}" data-k="${k}">${esc(t(k))}</button>`).join('');$('#jGo').textContent=t('hold')}
 $('#jChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;jInt=b.dataset.k;renderChips()});
-function lampSvg(){$('#lampSvg').innerHTML=`<circle cx="200" cy="120" r="170" fill="url(#gHalo)" class="flame"/>
- <rect x="192" y="150" width="16" height="230" fill="url(#gBrass)"/>
- <ellipse cx="200" cy="150" rx="96" ry="18" fill="url(#gBrass)"/><path d="M104 150q96 50 192 0" fill="#8a5a1f"/>
- ${[-60,-20,20,60].map((x,i)=>`<g class="flame"><g transform="translate(${200+x} 146) scale(1.5)"><use href="#flameP" class="flick" style="animation-delay:${i*.35}s"/></g></g>`).join('')}
- <path d="M200 54c10 0 16 10 0 26-16-16-10-26 0-26z" fill="url(#gBrass)"/>
- <ellipse cx="200" cy="230" rx="40" ry="8" fill="url(#gBrass)"/>
- <path d="M140 400h120l-16-22h-88z" fill="url(#gBrass)"/><ellipse cx="200" cy="402" rx="74" ry="12" fill="#8a5a1f"/>`}
+function lampSvg(){const fl=(a,d)=>{const x=200+84*Math.cos(a*Math.PI/180),y=160+13*Math.sin(a*Math.PI/180);return `<g class="flame"><g transform="translate(${x.toFixed(1)} ${(y-1).toFixed(1)}) scale(1.35)"><use href="#flameP" class="flick" style="animation-delay:${d}s"/></g></g>`};
+ $('#lampSvg').innerHTML=`<circle cx="200" cy="130" r="185" fill="url(#gHalo)" class="flame"/>
+ <ellipse cx="200" cy="414" rx="104" ry="14" fill="#000" opacity=".45"/>
+ <path d="M112 406h176l-16-20H128z" fill="url(#gBrass)"/><ellipse cx="200" cy="406" rx="88" ry="10" fill="#8a5a1f"/><ellipse cx="200" cy="386" rx="72" ry="9" fill="url(#gBrass)"/>
+ <path d="M146 386h108l-14-18h-80z" fill="url(#gBrass)"/><ellipse cx="200" cy="368" rx="42" ry="6" fill="url(#gBrass)"/>
+ <path d="M191 176h18l4 192h-26z" fill="url(#gBrass)"/><path d="M196 180v186" stroke="#fff3cc" stroke-opacity=".4" stroke-width="2"/>
+ ${[[340,22],[300,14],[256,20],[214,15],[186,11]].map(([y,r])=>`<ellipse cx="200" cy="${y+3}" rx="${r}" ry="${r*.32}" fill="#6a3c14"/><ellipse cx="200" cy="${y}" rx="${r}" ry="${r*.32}" fill="url(#gBrass)"/>`).join('')}
+ <path d="M104 160Q200 222 296 160z" fill="#6a3c14"/><path d="M110 166Q200 214 290 166" stroke="#f1d18a" stroke-opacity=".35" fill="none"/>
+ <ellipse cx="200" cy="160" rx="96" ry="18" fill="url(#gBrass)"/><ellipse cx="200" cy="160" rx="85" ry="13" fill="#2e1204"/><ellipse cx="200" cy="158" rx="62" ry="5" fill="url(#gFlGlow)" class="flame"/>
+ ${fl(230,.3)}${fl(310,.8)}
+ <rect x="196" y="98" width="8" height="62" fill="url(#gBrass)"/><ellipse cx="200" cy="112" rx="10" ry="3.5" fill="url(#gBrass)"/>
+ <path d="M200 40c14 12 16 34 0 54-16-20-14-42 0-54z" fill="url(#gBrass)"/><path d="M196 52c-5 10-5 24 0 34" stroke="#fff3cc" stroke-opacity=".5" stroke-width="2" fill="none"/><circle cx="200" cy="36" r="4" fill="#f1d18a"/>
+ ${fl(15,0)}${fl(55,.45)}${fl(90,.2)}${fl(125,.65)}${fl(165,.1)}`}
 function jState(){const done=S.jDay===today();$('#lamp').classList.toggle('lit',done);$('#jForm').hidden=done;$('#jDone').hidden=!done;
  if(done){const m=new Date();const mid=new Date(m.getFullYear(),m.getMonth(),m.getDate()+1);const h=Math.ceil((mid-m)/36e5);$('#jMsg').textContent=`Your Jyothi for today is lit. A new lamp is ready in about ${h} hour${h===1?'':'s'}.`}}
-function lightJ(){if(S.jDay===today())return;const txt=$('#jTxt').value.trim();S.jDay=today();S.myLights++;
+function lightJ(){if(S.jDay===today())return;const txt=$('#jTxt').value.trim();S.jDay=today();S.myLights++;S.myJ=S.myJ||[];S.myJ.push(Math.random());T3.pendingFind=true;
  if(txt&&$('#jShare').checked)S.shared.unshift({i:jInt,txt:txt.slice(0,200)});
  save();bell(587);setTimeout(()=>bell(784),600);log('Jyothi Arpanam',t(jInt)+(txt?' · private note kept':''));award('jyothi');jState();renderTree()}
 
@@ -746,25 +768,68 @@ const LAUNCH=new Date(2026,10,1);
 function collective(){const n=new Date(),days=Math.max(0,Math.floor((n-LAUNCH)/864e5));const mins=n.getHours()*60+n.getMinutes();
  const todayN=Math.round(mins*2.3+((n.getDate()*37)%90));return{total:108000+days*3240+todayN+S.myLights,today:todayN+(S.jDay===today()?1:0)}}
 const MILES=[100000,250000,500000,1000000];
-function drawTree(){const s=$('#treeSvg');const W=s.clientWidth,H=s.clientHeight;if(!W)return;const c=collective();
- const depth=Math.min(9,6+Math.floor(Math.log10(c.total/10000)));
- let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647;
- const br=[],tips=[];
- (function g(x,y,len,a,d,w){const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;br.push(`<path d="M${x.toFixed(1)} ${y.toFixed(1)}Q${((x+x2)/2+(rnd()-.5)*len*.3).toFixed(1)} ${((y+y2)/2).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width="${w.toFixed(1)}"/>`);tips.push([x2,y2,d]);
-  if(d<depth){const k=d<2?2:(rnd()<.35?3:2);for(let i=0;i<k;i++)g(x2,y2,len*(.68+rnd()*.12),a+(i-(k-1)/2)*(.55+rnd()*.25)+(rnd()-.5)*.2,d+1,w*.66)}})(W/2,H,H*.22,-Math.PI/2,0,Math.max(10,W*.022));
- const lights=tips.filter(p=>p[2]>=2);const show=Math.min(lights.length,Math.round(lights.length*Math.min(1,.55+c.total/2e6)));
- const sz=Math.max(5,Math.min(9,W/120));
- const L=lights.filter((_,i)=>(i*.618034)%1<show/lights.length).map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(sz*(.7+rnd()*.7)).toFixed(1)}" fill="url(#gLight)"${i%5===0?` class="tw" style="animation-delay:${(rnd()*3).toFixed(1)}s"`:''}/>`).join('');
- let mine='';if(S.myLights){const p=lights[Math.floor(lights.length*.37)];mine=`<circle cx="${p[0]}" cy="${p[1]}" r="${sz*2.6}" fill="url(#gLight)"/><circle cx="${p[0]}" cy="${p[1]}" r="${sz*1.3}" fill="none" stroke="#ee7f2d" stroke-width="2"/><text x="${p[0]+sz*2.4}" y="${p[1]-sz*1.6}" fill="#f1d18a" font-size="14" style="paint-order:stroke;stroke:#0b0208;stroke-width:4px">Your light</text>`}
- s.innerHTML=`<circle cx="${W/2}" cy="${H*.45}" r="${Math.min(W,H)*.6}" fill="url(#gHalo)" opacity=".35"/><g fill="none" stroke="#5a2a16" stroke-linecap="round">${br.join('')}</g><g>${L}</g>${mine}<ellipse cx="${W/2}" cy="${H}" rx="${W*.3}" ry="18" fill="#3a1410"/>`}
-const treeRO=new ResizeObserver(()=>{if(cur()==='tree')drawTree()});treeRO.observe($('#treeSvg'));
+const T3={yaw:.6,yawT:null,pitch:.14,zoom:1,zT:1,C:null,CT:null,auto:!reduce,idle:0,pendingFind:false};
+S.myJ=S.myJ||[];while(S.myJ.length<S.myLights)S.myJ.push(Math.random());
+let TREE=null;
+function buildTree(){const c=collective(),depth=Math.min(9,6+Math.floor(Math.log10(c.total/10000)));let sd=11;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+ const segs=[],pts=[],norm=v=>{const l=Math.hypot(v[0],v[1],v[2]);return[v[0]/l,v[1]/l,v[2]/l]},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ (function g(p,d,len,lv,w){const q=[p[0]+d[0]*len,p[1]+d[1]*len,p[2]+d[2]*len];segs.push({a:p,b:q,w});
+  if(lv>=2)pts.push({p:q,ph:rn()*6.28,tip:lv>=depth});if(lv>=3&&rn()<.65)pts.push({p:[(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2],ph:rn()*6.28});
+  if(lv>=depth)return;
+  const u=norm(cross(d,Math.abs(d[1])<.9?[0,1,0]:[1,0,0])),v=cross(d,u),k=lv<1?3:(rn()<.32?3:2),base=rn()*6.283;
+  for(let i=0;i<k;i++){const ph=base+i*6.283/k+(rn()-.5)*.6,tl=(lv===0?.6:.42)+rn()*.3;let nd=[0,1,2].map(m=>d[m]*Math.cos(tl)+(u[m]*Math.cos(ph)+v[m]*Math.sin(ph))*Math.sin(tl));nd[1]+=.14;g(q,norm(nd),len*(.7+rn()*.12),lv+1,w*.68)}})([0,0,0],[0,1,0],1,0,.12);
+ for(let i=0;i<6;i++){const a=i/6*6.283+.3;segs.push({a:[0,.12,0],b:[Math.cos(a)*.55,-.02,Math.sin(a)*.55],w:.07})}
+ const show=Math.min(1,.55+c.total/2e6);let maxY=0;segs.forEach(g=>{maxY=Math.max(maxY,g.b[1])});
+ TREE={segs,lights:pts.filter((_,i)=>(i*.618034)%1<show),maxY};if(!T3.C){T3.C=[0,maxY*.45,0];T3.CT=T3.C.slice()}}
+const tcv=$('#treeCv'),tcx=tcv.getContext('2d');let TW=0,TH=0,tdpr=1;
+const spr=(c0,c1)=>{const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,240,1)');g.addColorStop(.18,c0);g.addColorStop(.5,c1);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return o};
+const SPR=spr('rgba(255,214,130,.95)','rgba(238,127,45,.22)'),SPRM=spr('rgba(255,150,60,1)','rgba(255,90,30,.35)');
+const STARS=Array.from({length:140},(_,i)=>[(i*.618034)%1,((i*.7548776)%1)*.75,.4+((i*.37)%1)*1.2]);
+const tfit=()=>{tdpr=Math.min(2,window.devicePixelRatio||1);TW=tcv.clientWidth;TH=tcv.clientHeight;tcv.width=Math.round(TW*tdpr);tcv.height=Math.round(TH*tdpr)};
+const treeRO=new ResizeObserver(tfit);treeRO.observe(tcv);
+function tproj(p,S0,D){const C=T3.C,x=p[0]-C[0],y=p[1]-C[1],z=p[2]-C[2],cy=Math.cos(T3.yaw),sy=Math.sin(T3.yaw),cp=Math.cos(T3.pitch),sp=Math.sin(T3.pitch);
+ const x1=x*cy-z*sy,z1=x*sy+z*cy,y2=y*cp-z1*sp,z2=y*sp+z1*cp,s=D/Math.max(D*.25,D-z2);return[TW/2+x1*S0*s,TH*.55-y2*S0*s,s,z2]}
+function drawTree(t){if(!TREE||!TW)return;const c=tcx,M=TREE.maxY,S0=TH*.8/M*T3.zoom,D=M*2.4;c.setTransform(tdpr,0,0,tdpr,0,0);c.clearRect(0,0,TW,TH);
+ STARS.forEach(([sx,sy,r],i)=>{const x=((sx+T3.yaw*.03)%1+1)%1*TW;c.fillStyle=`rgba(241,209,138,${(.25+.25*Math.sin(t*1.3+i)).toFixed(2)})`;c.beginPath();c.arc(x,sy*TH,r,0,6.283);c.fill()});
+ const ring=[];for(let i=0;i<=48;i++){const a=i/48*6.283;ring.push(tproj([Math.cos(a)*M*.7,0,Math.sin(a)*M*.7],S0,D))}
+ const g0=tproj([0,0,0],S0,D),gg=c.createRadialGradient(g0[0],g0[1],0,g0[0],g0[1],M*.7*S0);gg.addColorStop(0,'rgba(120,50,20,.85)');gg.addColorStop(.6,'rgba(70,22,14,.6)');gg.addColorStop(1,'rgba(40,10,10,0)');c.fillStyle=gg;c.beginPath();ring.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.fill();
+ const items=[];
+ TREE.segs.forEach(g=>{const a=tproj(g.a,S0,D),b=tproj(g.b,S0,D);items.push([(a[3]+b[3])/2,0,a,b,g.w])});
+ TREE.lights.forEach((l,i)=>{const q=tproj(l.p,S0,D);items.push([q[3],1,q,l.ph,i])});
+ const mine=S.myJ||[],nL=TREE.lights.length,mIdx=mine.map(f=>Math.floor(f*nL)%nL),last=mIdx[mIdx.length-1];
+ items.sort((a,b)=>a[0]-b[0]);c.lineCap='round';
+ items.forEach(it=>{const dt=Math.max(0,Math.min(1,(it[0]+M)/(2*M)));
+  if(it[1]===0){const a=it[2],b=it[3],r=Math.round(52+dt*90),g=Math.round(22+dt*48),bl=Math.round(14+dt*24);c.globalCompositeOperation='source-over';c.strokeStyle=`rgb(${r},${g},${bl})`;c.lineWidth=Math.max(.7,it[4]*S0*a[2]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}
+  else{const q=it[2],tw=.72+.28*Math.sin(t*2.2+it[3]),sz=(5+5*dt)*q[2]*Math.sqrt(T3.zoom)*(TH/600);c.globalCompositeOperation='lighter';c.globalAlpha=(.35+.65*dt)*tw;c.drawImage(SPR,q[0]-sz*2,q[1]-sz*2,sz*4,sz*4);c.globalAlpha=1;
+   if(mIdx.includes(it[4])){const big=it[4]===last,s2=sz*(big?2.6:1.6);c.drawImage(SPRM,q[0]-s2*2,q[1]-s2*2,s2*4,s2*4);c.globalCompositeOperation='source-over';if(big){c.strokeStyle='rgba(255,170,90,.9)';c.lineWidth=2;c.beginPath();c.arc(q[0],q[1],s2*.9+3*Math.sin(t*3),0,6.283);c.stroke();T3.mine=q}}}});
+ c.globalCompositeOperation='source-over';
+ if(T3.mine&&mIdx.length){const q=T3.mine;c.font='600 14px "Noto Sans",sans-serif';c.lineWidth=4;c.strokeStyle='#0b0208';c.fillStyle='#f1d18a';const lx=q[0]+18,ly=q[1]-18;c.beginPath();c.moveTo(q[0]+8,q[1]-8);c.lineTo(lx-2,ly+4);c.strokeStyle='rgba(241,209,138,.7)';c.lineWidth=1;c.stroke();c.strokeStyle='#0b0208';c.lineWidth=4;c.strokeText('Your Jyothi',lx,ly);c.fillText('Your Jyothi',lx,ly)}
+ T3.mine=null}
+const treeView=document.querySelector('[data-view="tree"]');
+function tLoop(now){if(treeView.classList.contains('on')&&!document.hidden&&TREE){if(T3.yawT!==null){let d=T3.yawT-T3.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));T3.yaw+=d*.06;if(Math.abs(d)<.002)T3.yawT=null}else if(T3.auto&&now>T3.idle)T3.yaw+=.0022;
+ T3.zoom+=(T3.zT-T3.zoom)*.08;for(let k=0;k<3;k++)T3.C[k]+=(T3.CT[k]-T3.C[k])*.06;drawTree(now/1000)}requestAnimationFrame(tLoop)}
+requestAnimationFrame(tLoop);
+function findMine(){const m=S.myJ||[];if(!m.length||!TREE){toast('Light today\'s Jyothi and it will appear on the tree');return}
+ const l=TREE.lights[Math.floor(m[m.length-1]*TREE.lights.length)%TREE.lights.length].p;T3.CT=l.slice();T3.zT=2.6;T3.yawT=Math.atan2(l[0],l[2]);T3.pitch=.12;T3.idle=performance.now()+9000}
+{const P=new Map();let pd=0;const touch=()=>{T3.idle=performance.now()+5000;T3.yawT=null};
+ tcv.addEventListener('pointerdown',e=>{tcv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){const [a,b]=[...P.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}touch()});
+ tcv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
+  if(P.size===1){T3.yaw+=(e.clientX-o[0])*.008;T3.pitch=Math.max(-.25,Math.min(.75,T3.pitch+(e.clientY-o[1])*.004))}
+  else if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd){T3.zT=Math.max(.6,Math.min(4,T3.zT*d/pd));T3.zoom=T3.zT}pd=d}touch()});
+ const up=e=>{P.delete(e.pointerId);pd=0};tcv.addEventListener('pointerup',up);tcv.addEventListener('pointercancel',up);
+ tcv.addEventListener('wheel',e=>{e.preventDefault();T3.zT=Math.max(.6,Math.min(4,T3.zT*Math.exp(-e.deltaY*.0015)));touch()},{passive:false});
+ $('#tzIn').addEventListener('click',()=>{T3.zT=Math.min(4,T3.zT*1.35);touch()});
+ $('#tzOut').addEventListener('click',()=>{T3.zT=Math.max(.6,T3.zT/1.35);touch()});
+ $('#tRot').addEventListener('click',e=>{T3.auto=!T3.auto;e.currentTarget.setAttribute('aria-pressed',T3.auto)});
+ $('#tReset').addEventListener('click',()=>{T3.zT=1;T3.CT=[0,TREE.maxY*.45,0];T3.pitch=.14;T3.yawT=null});
+ $('#tFind').addEventListener('click',findMine)}
 const fmt=n=>n.toLocaleString('en-IN');
 function renderTree(){const c=collective();const next=MILES.find(m=>m>c.total)||MILES[MILES.length-1];const prev=MILES[MILES.indexOf(next)-1]||0;
  $('#tStats').innerHTML=`<div class="stat"><b>${fmt(c.total)}</b><span>${esc(t('total'))}</span></div><div class="stat"><b>${fmt(c.today)}</b><span>${esc(t('today'))}</span></div><div class="stat"><b>${S.myLights}</b><span>Lights you have offered</span></div>`;
  $('#tMile').innerHTML=`<p style="margin:0;color:var(--sand)">Next collective milestone: <b style="color:var(--gold2)">${fmt(next)}</b> lights, when the tree blossoms with a new ring of branches.</p><div class="meter"><i style="width:${Math.min(100,(c.total-prev)/(next-prev)*100).toFixed(1)}%"></i></div>`;
  const sample=[['gratitude','For my teachers, who gave me patience.'],['peace','Peace for everyone on the roads tonight.'],['remembrance','For Appa. We still set your plate on Sundays.'],['hope','That my sister\'s surgery goes well.']];
  $('#tPray').innerHTML=S.shared.map(p=>`<div><b style="color:var(--gold2)">${esc(t(p.i))}</b><br>${esc(p.txt)}</div>`).join('')+sample.map(([i,x])=>`<div><b style="color:var(--gold2)">${esc(t(i))}</b> <span class="note">sample</span><br>${esc(x)}</div>`).join('');
- if(cur()==='tree')drawTree()}
+ buildTree()}
 
 /* ---------- album ---------- */
 let aF='all';
