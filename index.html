@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ekatva</title>
-<meta name="claude:search" content="Ekatva is an interactive prototype of a digital Hindu temple website. Visitors choose one of ten Indian languages, open the temple doors for a free virtual Darshan, make symbolic Vazhipadu offerings, light a daily Jyothi that joins a growing Tree of Light, and collect illustrated stamps in an album. It looks like a temple at dusk in deep maroon, antique gold and saffron, with a glowing central sphere.">
+<meta name="claude:search" content="Ekatva is an interactive digital Hindu temple website in ten Indian languages. Visitors ring the temple bell, wait in a virtual queue for Darshan, perform an Aarti by circling a flame around a glowing 3D divine sphere, toss flowers and make symbolic offerings with their name and birth star, hold to light a daily Jyothi on a Tree of Light, count a 108-bead japa mala, breathe with a guided light, and collect stamps. It looks like a temple at dusk in maroon, gold and saffron with a marigold toran.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans:wght@400;600&family=Noto+Serif+Devanagari:wght@500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@ label{display:block;font-size:14px;color:var(--sand);margin-bottom:4px}
 .ib[aria-pressed=true]{background:var(--maroon)}
 .tabbar{display:none}
 @media(max-width:1100px){.nav{display:none}
-.tools{margin-left:auto}.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;z-index:20;background:#16050a;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+.tools{margin-left:auto}.tabbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:fixed;bottom:0;left:0;right:0;z-index:20;background:#16050a;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
 .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;color:var(--mute);text-decoration:none;font-size:12px;text-align:center;line-height:1.2}
 .tabbar a.on{color:var(--gold2)}.tabbar svg{width:22px;height:22px}}
 @media(min-width:1101px){body{padding-bottom:0}}
@@ -189,6 +189,41 @@ summary{cursor:pointer;font-weight:600;min-height:28px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
 footer a{color:var(--sand);text-decoration:none;padding:6px 0}
+/* atmosphere */
+#fxc{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+.toran{position:absolute;left:0;right:0;top:100%;height:30px;width:100%;pointer-events:none}
+.top{margin-bottom:30px}
+h1::after{content:"";display:block;width:160px;height:18px;margin-top:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='18' viewBox='0 0 160 18'%3E%3Cpath d='M0 9h62M98 9h62' stroke='%23d6a84e' stroke-opacity='.6'/%3E%3Cpath d='M80 2c4 4 4 10 0 14-4-4-4-10 0-14zM80 16c-6 0-12-3-14-7 5 0 10 2 14 7zM80 16c6 0 12-3 14-7-5 0-10 2-14 7z' fill='%23d6a84e'/%3E%3C/svg%3E") no-repeat left center}
+.lang h1::after{margin-inline:auto}
+.mandala{position:absolute;left:50%;top:50%;width:min(96%,620px);aspect-ratio:1;transform:translate(-50%,-50%);animation:spin 140s linear infinite;opacity:.55;pointer-events:none}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.bell{background:none;border:0;cursor:pointer;padding:4px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--sand);font-size:14px;border-radius:14px}
+.bell svg{width:58px;height:80px;transform-origin:50% 0}
+.bell.ring svg{animation:swing 1.8s ease-out}
+@keyframes swing{12%{transform:rotate(20deg)}32%{transform:rotate(-15deg)}52%{transform:rotate(10deg)}72%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
+.today{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:34px;background:linear-gradient(120deg,rgba(94,18,32,.6),rgba(29,7,11,.3))}
+.today .sa{font-size:clamp(22px,2.6vw,28px)}
+.today p{margin:.2em 0 0}
+/* aarti */
+.plate{position:absolute;left:0;top:0;width:120px;z-index:4;pointer-events:none;transform:translate(-50%,-62%)}
+.stage.aarti{cursor:none;touch-action:none}
+.bless{position:fixed;inset:0;z-index:45;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,220,150,.9),rgba(238,127,45,.35) 42%,transparent 75%);opacity:0;animation:bl 2.8s ease forwards}
+@keyframes bl{25%{opacity:1}100%{opacity:0}}
+/* tap flowers */
+.toss{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;animation:toss 1.1s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes toss{0%{transform:translate(0,0) scale(.5)}55%{transform:translate(calc(var(--tx)*.55),calc(var(--ty)*.55 - 70px)) scale(1.15) rotate(170deg)}100%{transform:translate(var(--tx),var(--ty)) scale(.85) rotate(320deg)}}
+.altar{cursor:pointer}
+/* hold to light */
+#jGo{background:linear-gradient(90deg,#fff2c4 var(--p,0%),transparent var(--p,0%)),linear-gradient(#e7bd63,#b9852f);touch-action:none;user-select:none;-webkit-user-select:none}
+.lamp .flame{opacity:var(--h,0)}
+/* dhyana */
+.mala{position:relative;max-width:360px;margin:10px auto}
+.mala svg{width:100%;height:auto;cursor:pointer;display:block;touch-action:manipulation}
+.mala svg:focus-visible{outline:2px solid var(--saffron);border-radius:50%}
+.bead{transition:r .2s}
+.breath{position:relative;height:320px;display:grid;place-items:center;overflow:hidden}
+.bc{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fffbe8,#ffd27a 40%,#ee7f2d 80%,#8a3a12);box-shadow:0 0 60px 20px rgba(255,190,90,.35);color:#4a1606;font-weight:600;text-align:center;font-size:15px;transition:transform 4s ease-in-out;position:relative;z-index:1}
+.breath .mandala{width:300px;opacity:.4}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -233,7 +268,9 @@ footer a{color:var(--sand);text-decoration:none;padding:6px 0}
   <button class="ib" id="lgBtn" aria-label="Change language" title="Language"><span style="font-size:15px;font-weight:600" id="lgCode">EN</span></button>
   <a class="ib" href="#profile" aria-label="My profile" title="My profile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7"/></svg></a>
  </div>
+<svg class="toran" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="tp" width="64" height="30" patternUnits="userSpaceOnUse"><path d="M0 3Q32 10 64 3" stroke="#d6a84e" fill="none" stroke-width="1.5"/><path d="M16 6q-7 11 0 23q7-12 0-23z" fill="#2f7a3a"/><path d="M16 8v19" stroke="#1d5a2a" stroke-width=".8"/><circle cx="44" cy="11" r="6" fill="#ee7f2d"/><circle cx="44" cy="11" r="3" fill="#f6b23a"/><circle cx="44" cy="21" r="4.5" fill="#f2b233"/><circle cx="44" cy="21" r="2" fill="#ee7f2d"/></pattern></defs><rect width="100%" height="30" fill="url(#tp)"/></svg>
 </header>
+<canvas id="fxc" aria-hidden="true"></canvas>
 
 <main>
 <!-- HOME -->
@@ -241,13 +278,14 @@ footer a{color:var(--sand);text-decoration:none;padding:6px 0}
  <div class="band" style="padding-bottom:0"><div class="wrap">
   <div class="hero-t">
    <div><h1 data-t="welcome">Welcome to Ekatva</h1><p data-t="tagline">A temple beyond boundaries. A light shared by everyone.</p></div>
-   <a class="btn" href="#darshan" data-t="enter">Enter Temple</a>
+   <div style="display:flex;align-items:flex-end;gap:14px"><button class="bell" id="hBell" type="button"><svg viewBox="0 0 64 88" aria-hidden="true"><path d="M32 0v18" stroke="#d6a84e" stroke-width="3" stroke-dasharray="4 3"/><path d="M32 18c-12 0-18 10-18 26v16l-6 8h52l-6-8V44c0-16-6-26-18-26z" fill="url(#gBrass)"/><path d="M22 30c-3 4-4 9-4 16" stroke="#fff3cc" stroke-opacity=".6" stroke-width="2" fill="none"/><rect x="6" y="66" width="52" height="5" rx="2.5" fill="#8a5a1f"/><circle cx="32" cy="77" r="5" fill="#b8862f"/></svg><span data-t="ringBell">Ring the temple bell</span></button><a class="btn" href="#darshan" data-t="enter">Enter Temple</a></div>
   </div>
  </div></div>
  <div class="scene" aria-label="The gopuram gateway of Ekatva with the Universal Divine Sphere glowing in the sanctum">
   <svg id="homeScene" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
  </div>
  <div class="band"><div class="wrap">
+  <div class="today" id="today"></div>
   <h2>The Universal Divine Sphere</h2>
   <p style="color:var(--sand)">At the heart of the temple is not one image but one light. <i>Ekam sad viprā bahudhā vadanti</i>: truth is one, the wise call it by many names. Every tradition, every form, every prayer is welcome here.</p>
   <div class="pillars" id="pillars"></div>
@@ -259,7 +297,10 @@ footer a{color:var(--sand);text-decoration:none;padding:6px 0}
  <span class="badge" data-t="free">Darshan is always free.</span>
  <h1 data-t="darshan">Darshan</h1>
  <div class="stage" id="stage">
+  <svg class="mandala" id="dMand" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
   <canvas class="deity" id="dCv" aria-label="The Universal Divine Sphere"></canvas>
+  <div class="plate" id="plate" hidden><svg viewBox="-60 -60 120 100" aria-hidden="true"><circle r="46" cy="-6" fill="url(#gHalo)"/><ellipse rx="50" ry="15" cy="18" fill="url(#gBrass)"/><ellipse rx="40" ry="9" cy="15" fill="#7a4a18"/><circle cx="-24" cy="14" r="5" fill="#ee7f2d"/><circle cx="24" cy="14" r="5" fill="#f6c64a"/><circle cx="-12" cy="18" r="3.5" fill="#fff3e0"/><circle cx="14" cy="18" r="3.5" fill="#e85a6a"/><path d="M-9 13h18l-3-6h-12z" fill="#f6ecd8"/><g transform="translate(0 8) scale(1.7)"><use href="#flameP" class="flick"/></g></svg></div>
+  <div class="turn" id="aHint" hidden data-t="aartiHint">Move the aarti flame in circles around the deity</div>
   <div class="glow" id="dGlow"></div>
   <div class="gate" id="gate"><div class="leaf l"><span class="ring"></span></div><div class="leaf r"><span class="ring"></span></div></div>
   <div class="queue" id="queue" hidden><div class="qcard">
@@ -272,8 +313,9 @@ footer a{color:var(--sand);text-decoration:none;padding:6px 0}
   </div></div>
   <div class="turn" id="turn" hidden data-t="turn">Your turn. The sanctum doors are opening.</div>
  </div>
- <div class="ctrl"><button class="btn" id="dGo" data-t="begin">Join the Darshan queue</button></div>
+ <div class="ctrl" style="align-items:flex-end"><button class="bell" id="dBell" type="button"><svg viewBox="0 0 64 88" aria-hidden="true"><path d="M32 0v18" stroke="#d6a84e" stroke-width="3" stroke-dasharray="4 3"/><path d="M32 18c-12 0-18 10-18 26v16l-6 8h52l-6-8V44c0-16-6-26-18-26z" fill="url(#gBrass)"/><path d="M22 30c-3 4-4 9-4 16" stroke="#fff3cc" stroke-opacity=".6" stroke-width="2" fill="none"/><rect x="6" y="66" width="52" height="5" rx="2.5" fill="#8a5a1f"/><circle cx="32" cy="77" r="5" fill="#b8862f"/></svg><span data-t="ringBell">Ring the temple bell</span></button><button class="btn" id="dGo" data-t="begin">Join the Darshan queue</button></div>
  <div class="reveal" id="dRev"></div>
+ <div class="ctrl" id="aCtl" hidden style="justify-content:center;align-items:center"><span class="badge" id="aProg" style="margin:0">Aarti: round 0 of 3</span><button class="btn ghost" id="aAuto">Perform it for me</button><button class="btn" id="aBless" hidden>Receive the blessing</button></div>
  <div class="ctrl" id="dNext" hidden style="justify-content:center;align-items:center"><a class="btn" href="#vazhipadu"><span data-t="toOffer">Continue to Offerings</span> &rarr;</a><span class="note" id="dAuto"></span></div>
 </div></div></section>
 
@@ -292,6 +334,7 @@ footer a{color:var(--sand);text-decoration:none;padding:6px 0}
      <div><label for="aName" data-t="forName">Name of the devotee</label><input type="text" id="aName" maxlength="40" autocomplete="name" placeholder="Meera"></div>
      <div><label for="aStar" data-t="star">Birth star (Nakshatra)</label><select id="aStar"></select></div>
     </div>
+    <p class="note" id="pHint" hidden>Tap the altar to offer flowers one at a time. The Pushpanjali completes with the eleventh flower.</p>
     <p class="err" id="vErr" role="alert" hidden data-t="needName"></p>
     <p class="sank" id="vSank" hidden></p>
     <div class="sa" id="vSa"></div><p class="tr" id="vTr"></p><p class="mean" id="vM"></p>
@@ -316,7 +359,7 @@ footer a{color:var(--sand);text-decoration:none;padding:6px 0}
    <label for="jTxt">A prayer or a name (optional)</label>
    <textarea id="jTxt" rows="3" maxlength="200" placeholder="For my grandmother, with love"></textarea>
    <label class="check"><input type="checkbox" id="jShare"> Share my words anonymously beneath the tree. Left unticked, they stay private on this device.</label>
-   <button class="btn" id="jGo" data-t="light">Light the Jyothi</button>
+   <button class="btn" id="jGo" data-t="hold">Press and hold to light</button>
   </div>
   <div id="jDone" hidden><p id="jMsg" style="color:var(--gold2)"></p><a class="btn" href="#tree">See the Tree of Light</a></div>
  </div>
@@ -363,6 +406,27 @@ footer a{color:var(--sand);text-decoration:none;padding:6px 0}
   <h2>My journey</h2>
   <div class="stats" id="pStats"></div>
   <ul class="log" id="pLog"></ul>
+ </div>
+</div></div></section>
+
+<!-- DHYANA -->
+<section class="view" data-view="dhyana"><div class="band"><div class="wrap">
+ <h1 data-t="dhyana">Dhyana</h1>
+ <p style="color:var(--sand)">A quiet corner of the temple. Count a mala of 108 repetitions, or simply breathe with the light.</p>
+ <div class="two">
+  <div class="panel">
+   <h2>Japa mala</h2>
+   <label for="jpM">Mantra</label><select id="jpM"></select>
+   <div class="mala"><svg id="mala" viewBox="-170 -170 340 360" role="button" tabindex="0" aria-label="Count one repetition"></svg></div>
+   <p class="note" style="text-align:center">Tap the mala, or press the space bar, once for each repetition. <span id="jpTot"></span></p>
+   <div style="text-align:center"><button class="btn ghost" id="jpReset">Begin the mala again</button></div>
+  </div>
+  <div class="panel">
+   <h2>Breathe with the light</h2>
+   <div class="breath"><svg class="mandala" id="bMand" viewBox="-200 -200 400 400" aria-hidden="true"></svg><div class="bc" id="bc"><span id="bTxt">Ready</span></div></div>
+   <p class="mean" style="text-align:center;margin-inline:auto">Breathe in for 4, hold for 4, breathe out for 6. <span id="bCnt"></span></p>
+   <div style="text-align:center"><button class="btn" id="bGo">Begin breathing</button></div>
+  </div>
  </div>
 </div></div></section>
 
@@ -417,7 +481,7 @@ footer a{color:var(--sand);text-decoration:none;padding:6px 0}
 </main>
 
 <footer class="band"><div class="wrap">
- <nav aria-label="More"><a href="#about">About</a><a href="#festivals">Festivals</a><a href="#learn">Spiritual Knowledge</a><a href="#learn">Satsang</a><a href="#seva">Seva</a><a href="#about">Contact</a><a href="#about">FAQs</a><a href="#about">Privacy</a><a href="#tree">Tree of Light</a></nav>
+ <nav aria-label="More"><a href="#about">About</a><a href="#festivals">Festivals</a><a href="#learn">Spiritual Knowledge</a><a href="#learn">Satsang</a><a href="#seva">Seva</a><a href="#dhyana">Dhyana</a><a href="#about">Contact</a><a href="#about">FAQs</a><a href="#about">Privacy</a><a href="#tree">Tree of Light</a></nav>
  <p style="margin:0">Ekatva, the Digital Hindu Temple. Interface translations are drafts awaiting native-speaker review; longer content is in English for now.</p>
 </div></footer>
 
@@ -436,18 +500,18 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- languages ---------- */
 const LANGS=[['en','English','English'],['hi','हिन्दी','Hindi'],['ml','മലയാളം','Malayalam'],['ta','தமிழ்','Tamil'],['te','తెలుగు','Telugu'],['kn','ಕನ್ನಡ','Kannada'],['bn','বাংলা','Bengali'],['mr','मराठी','Marathi'],['gu','ગુજરાતી','Gujarati'],['pa','ਪੰਜਾਬੀ','Punjabi']];
-const K=['welcome','choose','enter','home','darshan','vazhipadu','jyothi','album','profile','tagline','begin','replay','free','light','offer','symbolic','gratitude','peace','hope','remembrance','total','today','collected','lang','queue','ahead','turn','toOffer','toJyothi','forName','star','selStar','starUnknown','needName'];
+const K=['welcome','choose','enter','home','darshan','vazhipadu','jyothi','album','profile','tagline','begin','replay','free','light','offer','symbolic','gratitude','peace','hope','remembrance','total','today','collected','lang','queue','ahead','turn','toOffer','toJyothi','forName','star','selStar','starUnknown','needName','dhyana','ringBell','aartiHint','hold'];
 const T={
-en:['Welcome to Ekatva','Choose your preferred language to begin your spiritual journey.','Enter Temple','Home','Darshan','Offerings','Jyothi','Divya Stamp Album','My Profile','A temple beyond boundaries. A light shared by everyone.','Join the Darshan queue','Replay Darshan','Darshan is always free.','Light the Jyothi','Make offering','A symbolic digital offering. No physical ritual is performed.','Gratitude','Peace','Hope','Remembrance','Jyothis offered','Lit today','Stamps collected','Language','You are in the virtual Darshan queue','devotees ahead of you','Your turn. The sanctum doors are opening.','Continue to Offerings','Continue to Jyothi','Name of the devotee','Birth star (Nakshatra)','Choose a nakshatra','Not known','Please enter the name and birth star for this offering.'],
-hi:['एकत्व में आपका स्वागत है','अपनी आध्यात्मिक यात्रा आरंभ करने के लिए अपनी भाषा चुनें।','मंदिर में प्रवेश करें','मुख्य पृष्ठ','दर्शन','अर्पण','ज्योति','दिव्य स्टाम्प एल्बम','मेरी प्रोफ़ाइल','सीमाओं से परे एक मंदिर। सबके साथ बाँटा गया एक प्रकाश।','दर्शन आरंभ करें','दर्शन फिर से करें','दर्शन सदा निःशुल्क है।','ज्योति जलाएँ','अर्पित करें','यह एक प्रतीकात्मक डिजिटल अर्पण है। कोई भौतिक पूजा नहीं की जाती।','कृतज्ञता','शांति','आशा','स्मरण','अर्पित ज्योतियाँ','आज जलाई गईं','एकत्रित स्टाम्प','भाषा','आप वर्चुअल दर्शन कतार में हैं','भक्त आपसे आगे','आपकी बारी। गर्भगृह के द्वार खुल रहे हैं।','अर्पण की ओर चलें','ज्योति की ओर चलें','भक्त का नाम','जन्म नक्षत्र','नक्षत्र चुनें','ज्ञात नहीं','कृपया इस अर्पण के लिए नाम और जन्म नक्षत्र दर्ज करें।'],
-ml:['ഏകത്വയിലേക്ക് സ്വാഗതം','നിങ്ങളുടെ ആത്മീയ യാത്ര ആരംഭിക്കാൻ ഭാഷ തിരഞ്ഞെടുക്കുക.','ക്ഷേത്രത്തിലേക്ക് പ്രവേശിക്കുക','ആമുഖം','ദർശനം','വഴിപാട്','ജ്യോതി','ദിവ്യ സ്റ്റാമ്പ് ആൽബം','എന്റെ പ്രൊഫൈൽ','അതിരുകളില്ലാത്ത ഒരു ക്ഷേത്രം. എല്ലാവരും പങ്കിടുന്ന ഒരു വെളിച്ചം.','ദർശനം ആരംഭിക്കുക','വീണ്ടും ദർശനം','ദർശനം എന്നും സൗജന്യമാണ്.','ജ്യോതി തെളിയിക്കുക','സമർപ്പിക്കുക','ഇതൊരു പ്രതീകാത്മക ഡിജിറ്റൽ വഴിപാടാണ്. യഥാർത്ഥ പൂജ നടത്തുന്നില്ല.','കൃതജ്ഞത','ശാന്തി','പ്രത്യാശ','സ്മരണ','സമർപ്പിച്ച ജ്യോതികൾ','ഇന്ന് തെളിഞ്ഞവ','ശേഖരിച്ച സ്റ്റാമ്പുകൾ','ഭാഷ','നിങ്ങൾ വെർച്വൽ ദർശന ക്യൂവിലാണ്','ഭക്തർ നിങ്ങൾക്ക് മുന്നിൽ','നിങ്ങളുടെ ഊഴം. ശ്രീകോവിലിന്റെ നട തുറക്കുന്നു.','വഴിപാടിലേക്ക് തുടരുക','ജ്യോതിയിലേക്ക് തുടരുക','ഭക്തന്റെ പേര്','ജന്മ നക്ഷത്രം','നക്ഷത്രം തിരഞ്ഞെടുക്കുക','അറിയില്ല','ഈ വഴിപാടിനായി പേരും ജന്മ നക്ഷത്രവും നൽകുക.'],
-ta:['ஏகத்வாவிற்கு வரவேற்கிறோம்','உங்கள் ஆன்மீகப் பயணத்தைத் தொடங்க மொழியைத் தேர்ந்தெடுக்கவும்.','கோவிலுக்குள் நுழைக','முகப்பு','தரிசனம்','காணிக்கை','ஜோதி','திவ்ய முத்திரை ஆல்பம்','என் சுயவிவரம்','எல்லைகளைக் கடந்த ஒரு கோவில். அனைவரும் பகிரும் ஒரு ஒளி.','தரிசனம் தொடங்கு','மீண்டும் தரிசனம்','தரிசனம் எப்போதும் இலவசம்.','ஜோதி ஏற்று','சமர்ப்பி','இது ஒரு குறியீட்டு டிஜிட்டல் காணிக்கை. உண்மையான பூஜை நடத்தப்படுவதில்லை.','நன்றி','அமைதி','நம்பிக்கை','நினைவு','ஏற்றப்பட்ட ஜோதிகள்','இன்று ஏற்றியவை','சேகரித்த முத்திரைகள்','மொழி','நீங்கள் மெய்நிகர் தரிசன வரிசையில் உள்ளீர்கள்','பக்தர்கள் உங்களுக்கு முன்னால்','உங்கள் முறை. கருவறைக் கதவுகள் திறக்கின்றன.','காணிக்கைக்குத் தொடரவும்','ஜோதிக்குத் தொடரவும்','பக்தரின் பெயர்','பிறந்த நட்சத்திரம்','நட்சத்திரத்தைத் தேர்ந்தெடுக்கவும்','தெரியாது','இந்தக் காணிக்கைக்குப் பெயரும் பிறந்த நட்சத்திரமும் உள்ளிடவும்.'],
-te:['ఏకత్వకు స్వాగతం','మీ ఆధ్యాత్మిక ప్రయాణాన్ని ప్రారంభించడానికి మీ భాషను ఎంచుకోండి.','ఆలయంలోకి ప్రవేశించండి','ముఖపుట','దర్శనం','సమర్పణలు','జ్యోతి','దివ్య స్టాంప్ ఆల్బమ్','నా ప్రొఫైల్','సరిహద్దులు లేని ఆలయం. అందరూ పంచుకునే వెలుగు.','దర్శనం ప్రారంభించండి','మళ్ళీ దర్శనం','దర్శనం ఎల్లప్పుడూ ఉచితం.','జ్యోతి వెలిగించండి','సమర్పించండి','ఇది ప్రతీకాత్మక డిజిటల్ సమర్పణ. భౌతిక పూజ జరగదు.','కృతజ్ఞత','శాంతి','ఆశ','స్మరణ','సమర్పించిన జ్యోతులు','ఈ రోజు వెలిగినవి','సేకరించిన స్టాంపులు','భాష','మీరు వర్చువల్ దర్శనం క్యూలో ఉన్నారు','భక్తులు మీ ముందు','మీ వంతు. గర్భగుడి తలుపులు తెరుచుకుంటున్నాయి.','సమర్పణలకు కొనసాగండి','జ్యోతికి కొనసాగండి','భక్తుని పేరు','జన్మ నక్షత్రం','నక్షత్రాన్ని ఎంచుకోండి','తెలియదు','ఈ సమర్పణకు పేరు మరియు జన్మ నక్షత్రం నమోదు చేయండి.'],
-kn:['ಏಕತ್ವಕ್ಕೆ ಸ್ವಾಗತ','ನಿಮ್ಮ ಆಧ್ಯಾತ್ಮಿಕ ಪಯಣವನ್ನು ಆರಂಭಿಸಲು ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.','ದೇವಾಲಯ ಪ್ರವೇಶಿಸಿ','ಮುಖಪುಟ','ದರ್ಶನ','ಅರ್ಪಣೆಗಳು','ಜ್ಯೋತಿ','ದಿವ್ಯ ಸ್ಟ್ಯಾಂಪ್ ಆಲ್ಬಮ್','ನನ್ನ ಪ್ರೊಫೈಲ್','ಗಡಿಗಳನ್ನು ಮೀರಿದ ದೇವಾಲಯ. ಎಲ್ಲರೂ ಹಂಚಿಕೊಳ್ಳುವ ಬೆಳಕು.','ದರ್ಶನ ಆರಂಭಿಸಿ','ಮತ್ತೆ ದರ್ಶನ','ದರ್ಶನ ಎಂದಿಗೂ ಉಚಿತ.','ಜ್ಯೋತಿ ಬೆಳಗಿಸಿ','ಅರ್ಪಿಸಿ','ಇದು ಸಾಂಕೇತಿಕ ಡಿಜಿಟಲ್ ಅರ್ಪಣೆ. ಯಾವುದೇ ಭೌತಿಕ ಪೂಜೆ ನಡೆಯುವುದಿಲ್ಲ.','ಕೃತಜ್ಞತೆ','ಶಾಂತಿ','ಭರವಸೆ','ಸ್ಮರಣೆ','ಅರ್ಪಿಸಿದ ಜ್ಯೋತಿಗಳು','ಇಂದು ಬೆಳಗಿದವು','ಸಂಗ್ರಹಿಸಿದ ಸ್ಟ್ಯಾಂಪ್‌ಗಳು','ಭಾಷೆ','ನೀವು ವರ್ಚುವಲ್ ದರ್ಶನ ಸಾಲಿನಲ್ಲಿದ್ದೀರಿ','ಭಕ್ತರು ನಿಮಗಿಂತ ಮುಂದೆ','ನಿಮ್ಮ ಸರದಿ. ಗರ್ಭಗುಡಿಯ ಬಾಗಿಲುಗಳು ತೆರೆಯುತ್ತಿವೆ.','ಅರ್ಪಣೆಗಳಿಗೆ ಮುಂದುವರಿಯಿರಿ','ಜ್ಯೋತಿಗೆ ಮುಂದುವರಿಯಿರಿ','ಭಕ್ತರ ಹೆಸರು','ಜನ್ಮ ನಕ್ಷತ್ರ','ನಕ್ಷತ್ರ ಆಯ್ಕೆಮಾಡಿ','ಗೊತ್ತಿಲ್ಲ','ಈ ಅರ್ಪಣೆಗೆ ಹೆಸರು ಮತ್ತು ಜನ್ಮ ನಕ್ಷತ್ರ ನಮೂದಿಸಿ.'],
-bn:['একত্বে স্বাগতম','আপনার আধ্যাত্মিক যাত্রা শুরু করতে ভাষা বেছে নিন।','মন্দিরে প্রবেশ করুন','প্রথম পাতা','দর্শন','নিবেদন','জ্যোতি','দিব্য স্ট্যাম্প অ্যালবাম','আমার প্রোফাইল','সীমানা ছাড়িয়ে এক মন্দির। সবার সঙ্গে ভাগ করা এক আলো।','দর্শন শুরু করুন','আবার দর্শন','দর্শন সবসময় বিনামূল্যে।','জ্যোতি জ্বালান','নিবেদন করুন','এটি একটি প্রতীকী ডিজিটাল নিবেদন। কোনো বাস্তব পূজা করা হয় না।','কৃতজ্ঞতা','শান্তি','আশা','স্মরণ','নিবেদিত জ্যোতি','আজ জ্বলেছে','সংগৃহীত স্ট্যাম্প','ভাষা','আপনি ভার্চুয়াল দর্শনের সারিতে আছেন','ভক্ত আপনার আগে','আপনার পালা। গর্ভগৃহের দ্বার খুলছে।','নিবেদনে এগিয়ে চলুন','জ্যোতিতে এগিয়ে চলুন','ভক্তের নাম','জন্ম নক্ষত্র','নক্ষত্র বেছে নিন','জানা নেই','এই নিবেদনের জন্য নাম ও জন্ম নক্ষত্র লিখুন।'],
-mr:['एकत्वमध्ये आपले स्वागत आहे','आपला आध्यात्मिक प्रवास सुरू करण्यासाठी आपली भाषा निवडा.','मंदिरात प्रवेश करा','मुख्यपृष्ठ','दर्शन','अर्पण','ज्योती','दिव्य स्टॅम्प अल्बम','माझे प्रोफाइल','सीमांपलीकडचे एक मंदिर. सर्वांनी वाटून घेतलेला एक प्रकाश.','दर्शन सुरू करा','पुन्हा दर्शन','दर्शन नेहमीच विनामूल्य आहे.','ज्योत लावा','अर्पण करा','हे एक प्रतीकात्मक डिजिटल अर्पण आहे. कोणतीही प्रत्यक्ष पूजा केली जात नाही.','कृतज्ञता','शांती','आशा','स्मरण','अर्पण केलेल्या ज्योती','आज लावलेल्या','जमवलेले स्टॅम्प','भाषा','आपण आभासी दर्शन रांगेत आहात','भक्त आपल्या पुढे','आपली पाळी. गाभाऱ्याचे दार उघडत आहे.','अर्पणाकडे पुढे चला','ज्योतीकडे पुढे चला','भक्ताचे नाव','जन्म नक्षत्र','नक्षत्र निवडा','माहीत नाही','या अर्पणासाठी नाव आणि जन्म नक्षत्र भरा.'],
-gu:['એકત્વમાં આપનું સ્વાગત છે','તમારી આધ્યાત્મિક યાત્રા શરૂ કરવા તમારી ભાષા પસંદ કરો.','મંદિરમાં પ્રવેશ કરો','મુખ્ય પૃષ્ઠ','દર્શન','અર્પણ','જ્યોત','દિવ્ય સ્ટેમ્પ આલ્બમ','મારી પ્રોફાઇલ','સીમાઓથી પર એક મંદિર. સૌની સાથે વહેંચાયેલો એક પ્રકાશ.','દર્શન શરૂ કરો','ફરી દર્શન','દર્શન હંમેશાં નિઃશુલ્ક છે.','જ્યોત પ્રગટાવો','અર્પણ કરો','આ એક પ્રતીકાત્મક ડિજિટલ અર્પણ છે. કોઈ ભૌતિક પૂજા કરવામાં આવતી નથી.','કૃતજ્ઞતા','શાંતિ','આશા','સ્મરણ','અર્પિત જ્યોત','આજે પ્રગટેલી','એકત્ર સ્ટેમ્પ','ભાષા','તમે વર્ચ્યુઅલ દર્શન કતારમાં છો','ભક્તો તમારી આગળ','તમારો વારો. ગર્ભગૃહના દ્વાર ખૂલી રહ્યા છે.','અર્પણ તરફ આગળ વધો','જ્યોત તરફ આગળ વધો','ભક્તનું નામ','જન્મ નક્ષત્ર','નક્ષત્ર પસંદ કરો','ખબર નથી','આ અર્પણ માટે નામ અને જન્મ નક્ષત્ર દાખલ કરો.'],
-pa:['ਏਕਤਵ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ','ਆਪਣੀ ਆਤਮਿਕ ਯਾਤਰਾ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ।','ਮੰਦਰ ਵਿੱਚ ਪ੍ਰਵੇਸ਼ ਕਰੋ','ਮੁੱਖ ਪੰਨਾ','ਦਰਸ਼ਨ','ਅਰਪਣ','ਜੋਤ','ਦਿੱਵਯ ਸਟੈਂਪ ਐਲਬਮ','ਮੇਰੀ ਪ੍ਰੋਫਾਈਲ','ਹੱਦਾਂ ਤੋਂ ਪਰੇ ਇੱਕ ਮੰਦਰ। ਸਭ ਨਾਲ ਸਾਂਝਾ ਇੱਕ ਚਾਨਣ।','ਦਰਸ਼ਨ ਸ਼ੁਰੂ ਕਰੋ','ਦੁਬਾਰਾ ਦਰਸ਼ਨ','ਦਰਸ਼ਨ ਹਮੇਸ਼ਾ ਮੁਫ਼ਤ ਹੈ।','ਜੋਤ ਜਗਾਓ','ਅਰਪਣ ਕਰੋ','ਇਹ ਇੱਕ ਪ੍ਰਤੀਕਾਤਮਕ ਡਿਜੀਟਲ ਅਰਪਣ ਹੈ। ਕੋਈ ਭੌਤਿਕ ਪੂਜਾ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ।','ਸ਼ੁਕਰਾਨਾ','ਸ਼ਾਂਤੀ','ਆਸ','ਯਾਦ','ਅਰਪਿਤ ਜੋਤਾਂ','ਅੱਜ ਜਗੀਆਂ','ਇਕੱਠੇ ਸਟੈਂਪ','ਭਾਸ਼ਾ','ਤੁਸੀਂ ਵਰਚੁਅਲ ਦਰਸ਼ਨ ਕਤਾਰ ਵਿੱਚ ਹੋ','ਸ਼ਰਧਾਲੂ ਤੁਹਾਡੇ ਅੱਗੇ','ਤੁਹਾਡੀ ਵਾਰੀ। ਗਰਭਗ੍ਰਹਿ ਦੇ ਦੁਆਰ ਖੁੱਲ੍ਹ ਰਹੇ ਹਨ।','ਅਰਪਣ ਵੱਲ ਅੱਗੇ ਵਧੋ','ਜੋਤ ਵੱਲ ਅੱਗੇ ਵਧੋ','ਸ਼ਰਧਾਲੂ ਦਾ ਨਾਮ','ਜਨਮ ਨਕਸ਼ੱਤਰ','ਨਕਸ਼ੱਤਰ ਚੁਣੋ','ਪਤਾ ਨਹੀਂ','ਇਸ ਅਰਪਣ ਲਈ ਨਾਮ ਅਤੇ ਜਨਮ ਨਕਸ਼ੱਤਰ ਦਰਜ ਕਰੋ।']};
+en:['Welcome to Ekatva','Choose your preferred language to begin your spiritual journey.','Enter Temple','Home','Darshan','Offerings','Jyothi','Divya Stamp Album','My Profile','A temple beyond boundaries. A light shared by everyone.','Join the Darshan queue','Replay Darshan','Darshan is always free.','Light the Jyothi','Make offering','A symbolic digital offering. No physical ritual is performed.','Gratitude','Peace','Hope','Remembrance','Jyothis offered','Lit today','Stamps collected','Language','You are in the virtual Darshan queue','devotees ahead of you','Your turn. The sanctum doors are opening.','Continue to Offerings','Continue to Jyothi','Name of the devotee','Birth star (Nakshatra)','Choose a nakshatra','Not known','Please enter the name and birth star for this offering.','Dhyana','Ring the temple bell','Move the aarti flame in circles around the deity','Press and hold to light'],
+hi:['एकत्व में आपका स्वागत है','अपनी आध्यात्मिक यात्रा आरंभ करने के लिए अपनी भाषा चुनें।','मंदिर में प्रवेश करें','मुख्य पृष्ठ','दर्शन','अर्पण','ज्योति','दिव्य स्टाम्प एल्बम','मेरी प्रोफ़ाइल','सीमाओं से परे एक मंदिर। सबके साथ बाँटा गया एक प्रकाश।','दर्शन आरंभ करें','दर्शन फिर से करें','दर्शन सदा निःशुल्क है।','ज्योति जलाएँ','अर्पित करें','यह एक प्रतीकात्मक डिजिटल अर्पण है। कोई भौतिक पूजा नहीं की जाती।','कृतज्ञता','शांति','आशा','स्मरण','अर्पित ज्योतियाँ','आज जलाई गईं','एकत्रित स्टाम्प','भाषा','आप वर्चुअल दर्शन कतार में हैं','भक्त आपसे आगे','आपकी बारी। गर्भगृह के द्वार खुल रहे हैं।','अर्पण की ओर चलें','ज्योति की ओर चलें','भक्त का नाम','जन्म नक्षत्र','नक्षत्र चुनें','ज्ञात नहीं','कृपया इस अर्पण के लिए नाम और जन्म नक्षत्र दर्ज करें।','ध्यान','मंदिर की घंटी बजाएँ','आरती की ज्योति को देवता के चारों ओर गोल घुमाएँ','जलाने के लिए दबाकर रखें'],
+ml:['ഏകത്വയിലേക്ക് സ്വാഗതം','നിങ്ങളുടെ ആത്മീയ യാത്ര ആരംഭിക്കാൻ ഭാഷ തിരഞ്ഞെടുക്കുക.','ക്ഷേത്രത്തിലേക്ക് പ്രവേശിക്കുക','ആമുഖം','ദർശനം','വഴിപാട്','ജ്യോതി','ദിവ്യ സ്റ്റാമ്പ് ആൽബം','എന്റെ പ്രൊഫൈൽ','അതിരുകളില്ലാത്ത ഒരു ക്ഷേത്രം. എല്ലാവരും പങ്കിടുന്ന ഒരു വെളിച്ചം.','ദർശനം ആരംഭിക്കുക','വീണ്ടും ദർശനം','ദർശനം എന്നും സൗജന്യമാണ്.','ജ്യോതി തെളിയിക്കുക','സമർപ്പിക്കുക','ഇതൊരു പ്രതീകാത്മക ഡിജിറ്റൽ വഴിപാടാണ്. യഥാർത്ഥ പൂജ നടത്തുന്നില്ല.','കൃതജ്ഞത','ശാന്തി','പ്രത്യാശ','സ്മരണ','സമർപ്പിച്ച ജ്യോതികൾ','ഇന്ന് തെളിഞ്ഞവ','ശേഖരിച്ച സ്റ്റാമ്പുകൾ','ഭാഷ','നിങ്ങൾ വെർച്വൽ ദർശന ക്യൂവിലാണ്','ഭക്തർ നിങ്ങൾക്ക് മുന്നിൽ','നിങ്ങളുടെ ഊഴം. ശ്രീകോവിലിന്റെ നട തുറക്കുന്നു.','വഴിപാടിലേക്ക് തുടരുക','ജ്യോതിയിലേക്ക് തുടരുക','ഭക്തന്റെ പേര്','ജന്മ നക്ഷത്രം','നക്ഷത്രം തിരഞ്ഞെടുക്കുക','അറിയില്ല','ഈ വഴിപാടിനായി പേരും ജന്മ നക്ഷത്രവും നൽകുക.','ധ്യാനം','ക്ഷേത്രമണി മുഴക്കുക','ആരതി ദീപം ദേവനു ചുറ്റും വട്ടത്തിൽ ഉഴിയുക','തെളിയിക്കാൻ അമർത്തിപ്പിടിക്കുക'],
+ta:['ஏகத்வாவிற்கு வரவேற்கிறோம்','உங்கள் ஆன்மீகப் பயணத்தைத் தொடங்க மொழியைத் தேர்ந்தெடுக்கவும்.','கோவிலுக்குள் நுழைக','முகப்பு','தரிசனம்','காணிக்கை','ஜோதி','திவ்ய முத்திரை ஆல்பம்','என் சுயவிவரம்','எல்லைகளைக் கடந்த ஒரு கோவில். அனைவரும் பகிரும் ஒரு ஒளி.','தரிசனம் தொடங்கு','மீண்டும் தரிசனம்','தரிசனம் எப்போதும் இலவசம்.','ஜோதி ஏற்று','சமர்ப்பி','இது ஒரு குறியீட்டு டிஜிட்டல் காணிக்கை. உண்மையான பூஜை நடத்தப்படுவதில்லை.','நன்றி','அமைதி','நம்பிக்கை','நினைவு','ஏற்றப்பட்ட ஜோதிகள்','இன்று ஏற்றியவை','சேகரித்த முத்திரைகள்','மொழி','நீங்கள் மெய்நிகர் தரிசன வரிசையில் உள்ளீர்கள்','பக்தர்கள் உங்களுக்கு முன்னால்','உங்கள் முறை. கருவறைக் கதவுகள் திறக்கின்றன.','காணிக்கைக்குத் தொடரவும்','ஜோதிக்குத் தொடரவும்','பக்தரின் பெயர்','பிறந்த நட்சத்திரம்','நட்சத்திரத்தைத் தேர்ந்தெடுக்கவும்','தெரியாது','இந்தக் காணிக்கைக்குப் பெயரும் பிறந்த நட்சத்திரமும் உள்ளிடவும்.','தியானம்','கோவில் மணியை அடிக்கவும்','ஆரத்தி தீபத்தை தெய்வத்தைச் சுற்றி வட்டமாகச் சுற்றவும்','ஏற்ற அழுத்திப் பிடிக்கவும்'],
+te:['ఏకత్వకు స్వాగతం','మీ ఆధ్యాత్మిక ప్రయాణాన్ని ప్రారంభించడానికి మీ భాషను ఎంచుకోండి.','ఆలయంలోకి ప్రవేశించండి','ముఖపుట','దర్శనం','సమర్పణలు','జ్యోతి','దివ్య స్టాంప్ ఆల్బమ్','నా ప్రొఫైల్','సరిహద్దులు లేని ఆలయం. అందరూ పంచుకునే వెలుగు.','దర్శనం ప్రారంభించండి','మళ్ళీ దర్శనం','దర్శనం ఎల్లప్పుడూ ఉచితం.','జ్యోతి వెలిగించండి','సమర్పించండి','ఇది ప్రతీకాత్మక డిజిటల్ సమర్పణ. భౌతిక పూజ జరగదు.','కృతజ్ఞత','శాంతి','ఆశ','స్మరణ','సమర్పించిన జ్యోతులు','ఈ రోజు వెలిగినవి','సేకరించిన స్టాంపులు','భాష','మీరు వర్చువల్ దర్శనం క్యూలో ఉన్నారు','భక్తులు మీ ముందు','మీ వంతు. గర్భగుడి తలుపులు తెరుచుకుంటున్నాయి.','సమర్పణలకు కొనసాగండి','జ్యోతికి కొనసాగండి','భక్తుని పేరు','జన్మ నక్షత్రం','నక్షత్రాన్ని ఎంచుకోండి','తెలియదు','ఈ సమర్పణకు పేరు మరియు జన్మ నక్షత్రం నమోదు చేయండి.','ధ్యానం','ఆలయ గంట మోగించండి','హారతి దీపాన్ని దేవుని చుట్టూ వృత్తాకారంలో తిప్పండి','వెలిగించడానికి నొక్కి పట్టుకోండి'],
+kn:['ಏಕತ್ವಕ್ಕೆ ಸ್ವಾಗತ','ನಿಮ್ಮ ಆಧ್ಯಾತ್ಮಿಕ ಪಯಣವನ್ನು ಆರಂಭಿಸಲು ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.','ದೇವಾಲಯ ಪ್ರವೇಶಿಸಿ','ಮುಖಪುಟ','ದರ್ಶನ','ಅರ್ಪಣೆಗಳು','ಜ್ಯೋತಿ','ದಿವ್ಯ ಸ್ಟ್ಯಾಂಪ್ ಆಲ್ಬಮ್','ನನ್ನ ಪ್ರೊಫೈಲ್','ಗಡಿಗಳನ್ನು ಮೀರಿದ ದೇವಾಲಯ. ಎಲ್ಲರೂ ಹಂಚಿಕೊಳ್ಳುವ ಬೆಳಕು.','ದರ್ಶನ ಆರಂಭಿಸಿ','ಮತ್ತೆ ದರ್ಶನ','ದರ್ಶನ ಎಂದಿಗೂ ಉಚಿತ.','ಜ್ಯೋತಿ ಬೆಳಗಿಸಿ','ಅರ್ಪಿಸಿ','ಇದು ಸಾಂಕೇತಿಕ ಡಿಜಿಟಲ್ ಅರ್ಪಣೆ. ಯಾವುದೇ ಭೌತಿಕ ಪೂಜೆ ನಡೆಯುವುದಿಲ್ಲ.','ಕೃತಜ್ಞತೆ','ಶಾಂತಿ','ಭರವಸೆ','ಸ್ಮರಣೆ','ಅರ್ಪಿಸಿದ ಜ್ಯೋತಿಗಳು','ಇಂದು ಬೆಳಗಿದವು','ಸಂಗ್ರಹಿಸಿದ ಸ್ಟ್ಯಾಂಪ್‌ಗಳು','ಭಾಷೆ','ನೀವು ವರ್ಚುವಲ್ ದರ್ಶನ ಸಾಲಿನಲ್ಲಿದ್ದೀರಿ','ಭಕ್ತರು ನಿಮಗಿಂತ ಮುಂದೆ','ನಿಮ್ಮ ಸರದಿ. ಗರ್ಭಗುಡಿಯ ಬಾಗಿಲುಗಳು ತೆರೆಯುತ್ತಿವೆ.','ಅರ್ಪಣೆಗಳಿಗೆ ಮುಂದುವರಿಯಿರಿ','ಜ್ಯೋತಿಗೆ ಮುಂದುವರಿಯಿರಿ','ಭಕ್ತರ ಹೆಸರು','ಜನ್ಮ ನಕ್ಷತ್ರ','ನಕ್ಷತ್ರ ಆಯ್ಕೆಮಾಡಿ','ಗೊತ್ತಿಲ್ಲ','ಈ ಅರ್ಪಣೆಗೆ ಹೆಸರು ಮತ್ತು ಜನ್ಮ ನಕ್ಷತ್ರ ನಮೂದಿಸಿ.','ಧ್ಯಾನ','ದೇವಾಲಯದ ಗಂಟೆ ಬಾರಿಸಿ','ಆರತಿ ದೀಪವನ್ನು ದೇವರ ಸುತ್ತ ವೃತ್ತಾಕಾರವಾಗಿ ಬೆಳಗಿ','ಬೆಳಗಿಸಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ'],
+bn:['একত্বে স্বাগতম','আপনার আধ্যাত্মিক যাত্রা শুরু করতে ভাষা বেছে নিন।','মন্দিরে প্রবেশ করুন','প্রথম পাতা','দর্শন','নিবেদন','জ্যোতি','দিব্য স্ট্যাম্প অ্যালবাম','আমার প্রোফাইল','সীমানা ছাড়িয়ে এক মন্দির। সবার সঙ্গে ভাগ করা এক আলো।','দর্শন শুরু করুন','আবার দর্শন','দর্শন সবসময় বিনামূল্যে।','জ্যোতি জ্বালান','নিবেদন করুন','এটি একটি প্রতীকী ডিজিটাল নিবেদন। কোনো বাস্তব পূজা করা হয় না।','কৃতজ্ঞতা','শান্তি','আশা','স্মরণ','নিবেদিত জ্যোতি','আজ জ্বলেছে','সংগৃহীত স্ট্যাম্প','ভাষা','আপনি ভার্চুয়াল দর্শনের সারিতে আছেন','ভক্ত আপনার আগে','আপনার পালা। গর্ভগৃহের দ্বার খুলছে।','নিবেদনে এগিয়ে চলুন','জ্যোতিতে এগিয়ে চলুন','ভক্তের নাম','জন্ম নক্ষত্র','নক্ষত্র বেছে নিন','জানা নেই','এই নিবেদনের জন্য নাম ও জন্ম নক্ষত্র লিখুন।','ধ্যান','মন্দিরের ঘণ্টা বাজান','আরতির প্রদীপ দেবতার চারপাশে বৃত্তাকারে ঘোরান','জ্বালাতে চেপে ধরে রাখুন'],
+mr:['एकत्वमध्ये आपले स्वागत आहे','आपला आध्यात्मिक प्रवास सुरू करण्यासाठी आपली भाषा निवडा.','मंदिरात प्रवेश करा','मुख्यपृष्ठ','दर्शन','अर्पण','ज्योती','दिव्य स्टॅम्प अल्बम','माझे प्रोफाइल','सीमांपलीकडचे एक मंदिर. सर्वांनी वाटून घेतलेला एक प्रकाश.','दर्शन सुरू करा','पुन्हा दर्शन','दर्शन नेहमीच विनामूल्य आहे.','ज्योत लावा','अर्पण करा','हे एक प्रतीकात्मक डिजिटल अर्पण आहे. कोणतीही प्रत्यक्ष पूजा केली जात नाही.','कृतज्ञता','शांती','आशा','स्मरण','अर्पण केलेल्या ज्योती','आज लावलेल्या','जमवलेले स्टॅम्प','भाषा','आपण आभासी दर्शन रांगेत आहात','भक्त आपल्या पुढे','आपली पाळी. गाभाऱ्याचे दार उघडत आहे.','अर्पणाकडे पुढे चला','ज्योतीकडे पुढे चला','भक्ताचे नाव','जन्म नक्षत्र','नक्षत्र निवडा','माहीत नाही','या अर्पणासाठी नाव आणि जन्म नक्षत्र भरा.','ध्यान','मंदिराची घंटा वाजवा','आरतीची ज्योत देवतेभोवती गोल फिरवा','लावण्यासाठी दाबून धरा'],
+gu:['એકત્વમાં આપનું સ્વાગત છે','તમારી આધ્યાત્મિક યાત્રા શરૂ કરવા તમારી ભાષા પસંદ કરો.','મંદિરમાં પ્રવેશ કરો','મુખ્ય પૃષ્ઠ','દર્શન','અર્પણ','જ્યોત','દિવ્ય સ્ટેમ્પ આલ્બમ','મારી પ્રોફાઇલ','સીમાઓથી પર એક મંદિર. સૌની સાથે વહેંચાયેલો એક પ્રકાશ.','દર્શન શરૂ કરો','ફરી દર્શન','દર્શન હંમેશાં નિઃશુલ્ક છે.','જ્યોત પ્રગટાવો','અર્પણ કરો','આ એક પ્રતીકાત્મક ડિજિટલ અર્પણ છે. કોઈ ભૌતિક પૂજા કરવામાં આવતી નથી.','કૃતજ્ઞતા','શાંતિ','આશા','સ્મરણ','અર્પિત જ્યોત','આજે પ્રગટેલી','એકત્ર સ્ટેમ્પ','ભાષા','તમે વર્ચ્યુઅલ દર્શન કતારમાં છો','ભક્તો તમારી આગળ','તમારો વારો. ગર્ભગૃહના દ્વાર ખૂલી રહ્યા છે.','અર્પણ તરફ આગળ વધો','જ્યોત તરફ આગળ વધો','ભક્તનું નામ','જન્મ નક્ષત્ર','નક્ષત્ર પસંદ કરો','ખબર નથી','આ અર્પણ માટે નામ અને જન્મ નક્ષત્ર દાખલ કરો.','ધ્યાન','મંદિરનો ઘંટ વગાડો','આરતીની જ્યોત દેવતાની આસપાસ ગોળ ફેરવો','પ્રગટાવવા દબાવી રાખો'],
+pa:['ਏਕਤਵ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ','ਆਪਣੀ ਆਤਮਿਕ ਯਾਤਰਾ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ।','ਮੰਦਰ ਵਿੱਚ ਪ੍ਰਵੇਸ਼ ਕਰੋ','ਮੁੱਖ ਪੰਨਾ','ਦਰਸ਼ਨ','ਅਰਪਣ','ਜੋਤ','ਦਿੱਵਯ ਸਟੈਂਪ ਐਲਬਮ','ਮੇਰੀ ਪ੍ਰੋਫਾਈਲ','ਹੱਦਾਂ ਤੋਂ ਪਰੇ ਇੱਕ ਮੰਦਰ। ਸਭ ਨਾਲ ਸਾਂਝਾ ਇੱਕ ਚਾਨਣ।','ਦਰਸ਼ਨ ਸ਼ੁਰੂ ਕਰੋ','ਦੁਬਾਰਾ ਦਰਸ਼ਨ','ਦਰਸ਼ਨ ਹਮੇਸ਼ਾ ਮੁਫ਼ਤ ਹੈ।','ਜੋਤ ਜਗਾਓ','ਅਰਪਣ ਕਰੋ','ਇਹ ਇੱਕ ਪ੍ਰਤੀਕਾਤਮਕ ਡਿਜੀਟਲ ਅਰਪਣ ਹੈ। ਕੋਈ ਭੌਤਿਕ ਪੂਜਾ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ।','ਸ਼ੁਕਰਾਨਾ','ਸ਼ਾਂਤੀ','ਆਸ','ਯਾਦ','ਅਰਪਿਤ ਜੋਤਾਂ','ਅੱਜ ਜਗੀਆਂ','ਇਕੱਠੇ ਸਟੈਂਪ','ਭਾਸ਼ਾ','ਤੁਸੀਂ ਵਰਚੁਅਲ ਦਰਸ਼ਨ ਕਤਾਰ ਵਿੱਚ ਹੋ','ਸ਼ਰਧਾਲੂ ਤੁਹਾਡੇ ਅੱਗੇ','ਤੁਹਾਡੀ ਵਾਰੀ। ਗਰਭਗ੍ਰਹਿ ਦੇ ਦੁਆਰ ਖੁੱਲ੍ਹ ਰਹੇ ਹਨ।','ਅਰਪਣ ਵੱਲ ਅੱਗੇ ਵਧੋ','ਜੋਤ ਵੱਲ ਅੱਗੇ ਵਧੋ','ਸ਼ਰਧਾਲੂ ਦਾ ਨਾਮ','ਜਨਮ ਨਕਸ਼ੱਤਰ','ਨਕਸ਼ੱਤਰ ਚੁਣੋ','ਪਤਾ ਨਹੀਂ','ਇਸ ਅਰਪਣ ਲਈ ਨਾਮ ਅਤੇ ਜਨਮ ਨਕਸ਼ੱਤਰ ਦਰਜ ਕਰੋ।','ਧਿਆਨ','ਮੰਦਰ ਦੀ ਘੰਟੀ ਵਜਾਓ','ਆਰਤੀ ਦੀ ਜੋਤ ਦੇਵਤਾ ਦੁਆਲੇ ਗੋਲ ਘੁਮਾਓ','ਜਗਾਉਣ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ']};
 const t=k=>{const L=T[S.lang||'en']||T.en;return L[K.indexOf(k)]||T.en[K.indexOf(k)]};
 
 /* ---------- icons ---------- */
@@ -456,15 +520,21 @@ home:'<path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/>',
 darshan:'<path d="M5 21V9a7 7 0 0 1 14 0v12M12 4v17M5 21h14"/>',
 vazhipadu:'<path d="M12 4c2 3 5 4 5 8a5 5 0 0 1-10 0c0-4 3-5 5-8zM4 20h16"/>',
 jyothi:'<path d="M12 3c3 4 4 6 4 9a4 4 0 0 1-8 0c0-3 1-5 4-9zM7 21h10M9 17h6"/>',
-album:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'};
+album:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+dhyana:'<path d="M12 20c-5 0-9-3-9-6 3 0 6 1 9 4 3-3 6-4 9-4 0 3-4 6-9 6zM12 18c-2-3-2-8 0-12 2 4 2 9 0 12z"/>'};
 const icon=(k,sw=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">${IC[k]}</svg>`;
-const PRIMARY=[['home','home'],['darshan','darshan'],['vazhipadu','vazhipadu'],['jyothi','jyothi'],['album','album']];
+const PRIMARY=[['home','home'],['darshan','darshan'],['vazhipadu','vazhipadu'],['jyothi','jyothi'],['dhyana','dhyana'],['album','album']];
 
 /* ---------- sound (WebAudio, only after a tap) ---------- */
 let ac=null,drone=null;
 const actx=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}};
 const soundOn=()=>$('#sndBtn').getAttribute('aria-pressed')==='true';
-function bell(base=520){if(!soundOn())return;const c=actx();if(!c)return;const now=c.currentTime;[[1,.5],[2.76,.22],[5.4,.12],[8.93,.06]].forEach(([m,g])=>{const o=c.createOscillator(),v=c.createGain();o.frequency.value=base*m;v.gain.setValueAtTime(g*.4,now);v.gain.exponentialRampToValueAtTime(.0001,now+3.5/m**.3);o.connect(v).connect(c.destination);o.start(now);o.stop(now+4)})}
+function bell(base=520,force){if(!soundOn()&&!force)return;const c=actx();if(!c)return;const now=c.currentTime;[[1,.5],[2.76,.22],[5.4,.12],[8.93,.06]].forEach(([m,g])=>{const o=c.createOscillator(),v=c.createGain();o.frequency.value=base*m;v.gain.setValueAtTime(g*.4,now);v.gain.exponentialRampToValueAtTime(.0001,now+3.5/m**.3);o.connect(v).connect(c.destination);o.start(now);o.stop(now+4)})}
+function conch(force){if(!soundOn()&&!force)return;const c=actx();if(!c)return;const n=c.currentTime,f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=1100;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.16,n+.5);g.gain.setValueAtTime(.16,n+2);g.gain.linearRampToValueAtTime(0,n+3);f.connect(g).connect(c.destination);
+ const lfo=c.createOscillator(),ld=c.createGain();lfo.frequency.value=5;ld.gain.value=2.5;lfo.connect(ld);
+ [[1,1],[2,.35],[3,.12]].forEach(([m,a])=>{const o=c.createOscillator(),v=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(215*m,n);o.frequency.linearRampToValueAtTime(233*m,n+.4);ld.connect(o.frequency);v.gain.value=a;o.connect(v).connect(f);o.start(n);o.stop(n+3.1)});lfo.start(n);lfo.stop(n+3.1)}
+function tick(){if(!soundOn())return;const c=actx();if(!c)return;const n=c.currentTime,o=c.createOscillator(),v=c.createGain();o.frequency.value=1320;v.gain.setValueAtTime(.06,n);v.gain.exponentialRampToValueAtTime(.0001,n+.18);o.connect(v).connect(c.destination);o.start(n);o.stop(n+.2)}
+function ringBell(b){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');bell(520,true);setTimeout(()=>bell(523,true),180)}
 function setDrone(on){const c=actx();if(!c)return;if(on&&!drone){const g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.05,c.currentTime+3);const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=700;[130.81,196,261.6,130.5].forEach((hz,i)=>{const o=c.createOscillator();o.type=i===3?'triangle':'sine';o.frequency.value=hz;o.connect(f);o.start()});f.connect(g).connect(c.destination);drone=g}else if(!on&&drone){drone.gain.linearRampToValueAtTime(0,c.currentTime+1);const d=drone;drone=null;setTimeout(()=>d.disconnect(),1200)}}
 $('#sndBtn').addEventListener('click',()=>{const on=!soundOn();$('#sndBtn').setAttribute('aria-pressed',on);$('#sndW').setAttribute('opacity',on?1:.3);setDrone(on);if(on)bell(440)});
 document.addEventListener('pointerdown',()=>{if(S.auto&&!soundOn()&&S.lang){$('#sndBtn').click()}},{once:true});
@@ -481,6 +551,7 @@ const STAMPS=[
 {id:'jyothi',n:'Jyothi Arpanam',d:'Added a light to the Eternal Tree',how:'Light your daily Jyothi',art:'<path d="M50 68c-10-8-10-22 0-40 10 18 10 32 0 40zM50 80v10"/>'+[0,45,90,135,180,225,270,315].map(a=>`<path d="M50 14v6" transform="rotate(${a} 50 52)"/>`).join('')},
 {id:'festival',n:'Festivals',d:'Joined a festival or special pooja',how:'Offer the month\'s Special Pooja',art:'<g transform="translate(50 50)">'+[0,45,90,135].map(a=>`<ellipse rx="34" ry="12" transform="rotate(${a})"/>`).join('')+'<circle r="7"/></g>'},
 {id:'satsang',n:'Satsang',d:'Sat with a teaching',how:'Reflect on a reading in Spiritual Knowledge',art:'<rect x="16" y="38" width="68" height="24" rx="4"/><path d="M24 46h52M24 54h40M30 38v24M70 38v24"/>'},
+{id:'japa',n:'Japa',d:'Completed a mala of 108',how:'Complete one japa mala in Dhyana',art:'<g transform="translate(50 46)">'+Array.from({length:18},(_,i)=>`<circle r="3" cx="${(Math.cos(i/18*6.283)*28).toFixed(1)}" cy="${(Math.sin(i/18*6.283)*28).toFixed(1)}"/>`).join('')+'</g><circle cx="50" cy="80" r="5"/><path d="M50 85v9"/>'},
 {id:'seva',n:'Seva',d:'Pledged an act of service',how:'Make a Seva pledge',art:'<path d="M20 64c8 0 14 6 18 12h24c4-6 10-12 18-12M50 56c-14-10-18-18-12-24 4-4 10-2 12 4 2-6 8-8 12-4 6 6 2 14-12 24z"/>'}];
 function award(id){if(S.stamps[id])return;S.stamps[id]=new Date().toLocaleDateString();save();const s=STAMPS.find(x=>x.id===id);toast('Stamp received: '+s.n);renderAlbum();renderProfile()}
 
@@ -530,7 +601,7 @@ function homeScene(){
  ${lamp(330)}${lamp(870)}
  <rect x="440" y="528" width="320" height="10" fill="#a86a2e"/><rect x="420" y="538" width="360" height="22" fill="#6b3a1e"/>`;
 }
-const PILL=[['darshan','Virtual Darshan','Watch the sanctum doors open, at any hour, always free.'],['vazhipadu','Offerings','Seven symbolic offerings, from Pushpanjali to Naivedyam.'],['jyothi','Jyothi Arpanam','Light one lamp a day and add it to the Eternal Tree.'],['album','Divya Stamp Album','A pilgrim\'s book that remembers your journey.']];
+const PILL=[['darshan','Virtual Darshan','Watch the sanctum doors open, at any hour, always free.'],['vazhipadu','Offerings','Seven symbolic offerings, from Pushpanjali to Naivedyam.'],['jyothi','Jyothi Arpanam','Light one lamp a day and add it to the Eternal Tree.'],['dhyana','Dhyana','Count a japa mala of 108, or breathe with the light.'],['album','Divya Stamp Album','A pilgrim\'s book that remembers your journey.']];
 function renderPillars(){$('#pillars').innerHTML=PILL.map(([h,n,d])=>`<a class="pill" href="#${h}"><span style="color:var(--gold2)">${icon(h,1.4)}</span><h3>${esc(h==='album'?t('album'):h==='jyothi'?n:t(h)===n?n:t(h))}</h3><p>${esc(d)}</p></a>`).join('')}
 
 /* ---------- 3D deity (canvas) ---------- */
@@ -590,9 +661,10 @@ function openDoors(){$('#queue').hidden=true;$('#turn').hidden=false;bell(520);s
  setTimeout(()=>{$('#gate').classList.add('open');$('#dGlow').style.opacity=1;dDeity.set(1)},1200);
  setTimeout(()=>{$('#turn').hidden=true;$('#dRev').innerHTML='<div class="sa">एकं सद्विप्रा बहुधा वदन्ति</div><p class="tr">Ekaṁ sad viprā bahudhā vadanti</p><p class="mean">Truth is one; the wise call it by many names. (Ṛgveda 1.164.46)</p>'},4200);
  award('darshan');log('Darshan','Doors opened after the queue');
- setTimeout(()=>{$('#dNext').hidden=false;let n=10;const tick=()=>{$('#dAuto').textContent=`Moving on in ${n} s`;if(n--<=0){clearInterval(autoT);$('#dAuto').textContent='';if(cur()==='darshan')location.hash='vazhipadu'}};tick();autoT=setInterval(tick,1000)},8500)}
+conch();setTimeout(startAarti,5200)}
+function goNext(){{$('#dNext').hidden=false;let n=10;const tick=()=>{$('#dAuto').textContent=`Moving on in ${n} s`;if(n--<=0){clearInterval(autoT);$('#dAuto').textContent='';if(cur()==='darshan')location.hash='vazhipadu'}};tick();autoT=setInterval(tick,1000)}}
 $('#dGo').addEventListener('click',()=>{
- $('#dGo').hidden=true;$('#queue').hidden=false;bell(660);
+ $('#dGo').hidden=true;$('#dBell').hidden=true;$('#queue').hidden=false;bell(660);
  const total=10000+Math.random()*5000,N0=18+Math.floor(Math.random()*22),start=performance.now();let ci=0,last=-1;
  $('#qChant').textContent=CHANTS[0];
  clearInterval(qTimer);qTimer=setInterval(()=>{const p=Math.min(1,(performance.now()-start)/total),n=Math.ceil(N0*(1-p));
@@ -625,7 +697,7 @@ function renderStars(){const v=$('#aStar').value||S.star||'';$('#aStar').innerHT
 $('#aName').value=S.devotee||'';
 $('#aName').addEventListener('input',e=>{S.devotee=e.target.value;save();$('#vErr').hidden=true});
 $('#aStar').addEventListener('change',e=>{S.star=e.target.value;save();$('#vErr').hidden=true});
-let vSel=VZ[0];
+let vSel=VZ[0],pc=0;
 const aDeity=Deity($('#aCv'),'vazhipadu',.55,.75);
 function renderVlist(){$('#vlist').innerHTML=VZ.map(v=>`<button role="tab" id="tab-${v.id}" aria-selected="${v===vSel}" data-id="${v.id}"><svg viewBox="0 0 24 24" fill="none" stroke="#f1d18a" stroke-width="1.5" stroke-linejoin="round">${VI[v.id]}</svg><span>${v.n}<small>${esc(v.s)}</small></span></button>`).join('')}
 function altarBase(lit){return `<rect width="600" height="360" fill="none"/>
@@ -637,7 +709,7 @@ function altarBase(lit){return `<rect width="600" height="360" fill="none"/>
  <g id="altarExtra"></g>`}
 function showV(){renderVlist();$('#altarSvg').innerHTML=altarBase(false);$('#fx').innerHTML='';
  $('#vT').textContent=vSel.n;$('#vD').textContent=vSel.d;$('#vSa').textContent=vSel.sa;$('#vTr').textContent=vSel.tr;$('#vM').textContent=vSel.m;
- $('#vSank').hidden=true;$('#vGo').disabled=false}
+ $('#vSank').hidden=true;$('#vGo').disabled=false;pc=0;$('#pHint').hidden=vSel.id!=='pushpanjali'}
 $('#vlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vSel=VZ.find(v=>v.id===b.dataset.id);showV()});
 $('#vlist').addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();const i=VZ.indexOf(vSel),n=(i+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+VZ.length)%VZ.length;vSel=VZ[n];showV();$('#tab-'+vSel.id).focus()});
 function play(id){const fx=$('#fx'),ex=$('#altarExtra');fx.innerHTML='';
@@ -654,7 +726,7 @@ $('#vGo').addEventListener('click',()=>{const nmV=$('#aName').value.trim(),stV=$
 
 /* ---------- jyothi ---------- */
 const INT=['gratitude','peace','hope','remembrance'];let jInt='peace';
-function renderChips(){$('#jChips').innerHTML=INT.map(k=>`<button type="button" aria-pressed="${k===jInt}" data-k="${k}">${esc(t(k))}</button>`).join('');$('#jGo').textContent=t('light')}
+function renderChips(){$('#jChips').innerHTML=INT.map(k=>`<button type="button" aria-pressed="${k===jInt}" data-k="${k}">${esc(t(k))}</button>`).join('');$('#jGo').textContent=t('hold')}
 $('#jChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;jInt=b.dataset.k;renderChips()});
 function lampSvg(){$('#lampSvg').innerHTML=`<circle cx="200" cy="120" r="170" fill="url(#gHalo)" class="flame"/>
  <rect x="192" y="150" width="16" height="230" fill="url(#gBrass)"/>
@@ -665,9 +737,9 @@ function lampSvg(){$('#lampSvg').innerHTML=`<circle cx="200" cy="120" r="170" fi
  <path d="M140 400h120l-16-22h-88z" fill="url(#gBrass)"/><ellipse cx="200" cy="402" rx="74" ry="12" fill="#8a5a1f"/>`}
 function jState(){const done=S.jDay===today();$('#lamp').classList.toggle('lit',done);$('#jForm').hidden=done;$('#jDone').hidden=!done;
  if(done){const m=new Date();const mid=new Date(m.getFullYear(),m.getMonth(),m.getDate()+1);const h=Math.ceil((mid-m)/36e5);$('#jMsg').textContent=`Your Jyothi for today is lit. A new lamp is ready in about ${h} hour${h===1?'':'s'}.`}}
-$('#jGo').addEventListener('click',()=>{if(S.jDay===today())return;const txt=$('#jTxt').value.trim();S.jDay=today();S.myLights++;
+function lightJ(){if(S.jDay===today())return;const txt=$('#jTxt').value.trim();S.jDay=today();S.myLights++;
  if(txt&&$('#jShare').checked)S.shared.unshift({i:jInt,txt:txt.slice(0,200)});
- save();bell(587);setTimeout(()=>bell(784),600);log('Jyothi Arpanam',t(jInt)+(txt?' · private note kept':''));award('jyothi');jState();renderTree()});
+ save();bell(587);setTimeout(()=>bell(784),600);log('Jyothi Arpanam',t(jInt)+(txt?' · private note kept':''));award('jyothi');jState();renderTree()}
 
 /* ---------- tree ---------- */
 const LAUNCH=new Date(2026,10,1);
@@ -714,7 +786,7 @@ function renderProfile(){$('#pName').value=S.name||'';$('#pLang').value=S.lang||
  $('#pLog').innerHTML=S.log.length?S.log.slice(0,25).map(l=>`<li><span><b style="color:var(--gold2)">${esc(l.type)}</b> · ${esc(l.detail)}</span><time>${esc(l.at)}</time></li>`).join(''):'<li><span class="mean">Your Darshan, Vazhipadu and Jyothi history will appear here.</span></li>'}
 $('#pClr').addEventListener('click',()=>{$('#pClrQ').hidden=false});
 $('#pClrN').addEventListener('click',()=>{$('#pClrQ').hidden=true});
-$('#pClrY').addEventListener('click',()=>{const lang=S.lang;S={lang,name:'',stamps:{},log:[],jDay:'',myLights:0,shared:[],dur:20,auto:false,devotee:'',star:''};$('#aName').value='';$('#aStar').value='';save();$('#pClrQ').hidden=true;renderAll();toast('Your data on this device has been cleared')});
+$('#pClrY').addEventListener('click',()=>{const lang=S.lang;S={lang,name:'',stamps:{},log:[],jDay:'',myLights:0,shared:[],dur:20,auto:false,devotee:'',star:'',jp:{n:0,m:0,total:0}};malaShow();$('#aName').value='';$('#aStar').value='';save();$('#pClrQ').hidden=true;renderAll();toast('Your data on this device has been cleared')});
 
 /* ---------- festivals, learn, seva, contact ---------- */
 const FEST=[['Mārgaśīrṣa & Margazhi','Dec – Jan','Dawn bhajans and lamp rows; this month\'s Special Pooja.'],['Vaikuṇṭha Ekādaśī','Dec – Jan','The northern gate of Vishnu temples opens.'],['Makar Sankranti · Pongal · Lohri','13–14 January','The sun turns north; harvest thanks across India.'],['Mahā Śivarātri','Feb – Mar','A night of vigil and the Shiva Abhishekam.'],['Holi','March','Colours, and the triumph of devotion in Prahlada\'s story.'],['Ugadi · Gudi Padwa · Vishu · Puthandu · Baisakhi · Pohela Boishakh','Mar – Apr','New Year across the regions; Vishu Kani at dawn.'],['Rāma Navamī','Mar – Apr','The birth of Sri Rama.'],['Janmāṣṭamī','Aug – Sep','Midnight celebration of Krishna\'s birth.'],['Onam','Aug – Sep','Pookalam flower carpets and Mahabali\'s homecoming.'],['Gaṇeśa Chaturthī','Aug – Sep','Welcoming Ganapati, remover of obstacles.'],['Navarātri · Durgā Pūjā · Dasara','Sep – Oct','Nine nights of the Goddess; Vidyarambham for children.'],['Dīpāvalī','Oct – Nov','The festival of lights; a Jyothi for every home.'],['Kārttika Dīpam','Nov – Dec','Lamps on every ledge, and the great flame on the hill.']];
@@ -727,6 +799,91 @@ const rS=()=>{$('#sChips').innerHTML=SEVA.map(s=>`<button type="button" aria-pre
 $('#sChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sPick=b.textContent;rS()});
 $('#sGo').addEventListener('click',()=>{log('Seva pledge',sPick);$('#sMsg').textContent=`Pledged: ${sPick}. May it be done with a light heart.`;award('seva')});
 $('#cForm').addEventListener('submit',e=>{e.preventDefault();$('#cOk').textContent='Thank you. This prototype does not send messages yet; the live site will deliver them to the team.'});
+
+/* ---------- ambient embers + light trail ---------- */
+{const cv=$('#fxc'),c=cv.getContext('2d');let W=0,H=0,dpr=1;const M=[],SP=[];
+ const fit=()=>{dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr};fit();addEventListener('resize',fit);
+ for(let i=0;i<26;i++)M.push({x:Math.random(),y:Math.random(),s:.6+Math.random()*1.8,v:.008+Math.random()*.02,ph:Math.random()*6.28});
+ addEventListener('pointermove',e=>{if(reduce)return;for(let i=0;i<2;i++)SP.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*.8,vy:-.3-Math.random()*.9,l:1,s:1+Math.random()*2.2});if(SP.length>220)SP.splice(0,SP.length-220)},{passive:true});
+ let last=performance.now();
+ const loop=now=>{const dt=Math.min(50,now-last)/16.7;last=now;
+  if(!document.hidden){c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter';
+   M.forEach(m=>{m.y-=m.v*dt/60;if(m.y<-.02){m.y=1.02;m.x=Math.random()}const x=m.x*W+Math.sin(now/2600+m.ph)*18,y=m.y*H,a=.12+.12*Math.sin(now/900+m.ph);c.fillStyle=`rgba(255,206,120,${a.toFixed(3)})`;c.beginPath();c.arc(x,y,m.s,0,6.283);c.fill()});
+   for(let i=SP.length-1;i>=0;i--){const p=SP[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=.022*dt;if(p.l<=0){SP.splice(i,1);continue}const g=c.createRadialGradient(p.x,p.y,0,p.x,p.y,p.s*3);g.addColorStop(0,`rgba(255,236,180,${(.7*p.l).toFixed(3)})`);g.addColorStop(1,'rgba(238,127,45,0)');c.fillStyle=g;c.beginPath();c.arc(p.x,p.y,p.s*3,0,6.283);c.fill()}
+   c.globalCompositeOperation='source-over'}
+  requestAnimationFrame(loop)};
+ if(!reduce)requestAnimationFrame(loop)}
+
+/* ---------- mandalas ---------- */
+function mandala(el){let h='';[[14,150,26,9],[24,118,16,6],[12,88,22,8],[32,170,10,4]].forEach(([n,r,ry,rx],k)=>{for(let i=0;i<n;i++)h+=`<ellipse cx="0" cy="${-r}" rx="${rx}" ry="${ry}" transform="rotate(${(i*360/n+(k%2?180/n:0)).toFixed(1)})"/>`});
+ el.innerHTML=`<g fill="none" stroke="#d6a84e" stroke-width="1">${h}<circle r="186"/><circle r="104"/><circle r="66" stroke-dasharray="2 5"/></g>`}
+mandala($('#dMand'));mandala($('#bMand'));
+
+/* ---------- bells ---------- */
+$('#hBell').addEventListener('click',e=>ringBell(e.currentTarget));
+$('#dBell').addEventListener('click',e=>{ringBell(e.currentTarget);setTimeout(()=>{if(!$('#dGo').hidden)$('#dGo').click()},900)});
+
+/* ---------- today's verse ---------- */
+{const V=[['कर्मण्येवाधिकारस्ते मा फलेषु कदाचन','Your right is to the action, never to its fruits.','Bhagavad Gītā 2.47'],['उद्धरेदात्मनात्मानं नात्मानमवसादयेत्','Lift yourself by your own self; do not let yourself fall.','Bhagavad Gītā 6.5'],['ईशा वास्यमिदं सर्वम्','All this is pervaded by the Divine.','Īśa Upaniṣad 1'],['आ नो भद्राः क्रतवो यन्तु विश्वतः','Let noble thoughts come to us from every side.','Ṛgveda 1.89.1'],['सत्यमेव जयते','Truth alone triumphs.','Muṇḍaka Upaniṣad 3.1.6'],['मातृदेवो भव । पितृदेवो भव ।','See the divine in your mother; see the divine in your father.','Taittirīya Upaniṣad 1.11.2'],['पत्रं पुष्पं फलं तोयं','A leaf, a flower, a fruit, a little water, offered with love.','Bhagavad Gītā 9.26']];
+ const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),v=V[doy%V.length],hr=d.getHours();
+ const gr=hr<12?'This morning\'s light':hr<17?'This afternoon\'s light':'This evening\'s light';
+ $('#today').innerHTML=`<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#f1d18a" stroke-width="1.4" aria-hidden="true">${IC.jyothi}</svg><div><span class="note">${gr}</span><div class="sa">${v[0]}</div><p class="mean">${esc(v[1])} (${esc(v[2])})</p></div>`}
+
+/* ---------- aarti ---------- */
+let aOn=false,aAcc=0,aPrev=null,aAutoT=null;
+function aCenter(){const r=$('#stage').getBoundingClientRect();return{r,cx:r.width/2,cy:r.height/2,rad:Math.min(r.width,r.height)*.3}}
+function startAarti(){aOn=true;aAcc=0;aPrev=null;const st=$('#stage');st.classList.add('aarti');$('#plate').hidden=false;$('#aHint').hidden=false;$('#aCtl').hidden=false;$('#aBless').hidden=true;$('#aAuto').hidden=false;
+ const {cx,cy,rad}=aCenter();movePlate(cx+rad*1.3,cy);$('#aProg').textContent='Aarti: round 0 of 3';bell(660)}
+function movePlate(x,y){const pl=$('#plate');pl.style.left=x+'px';pl.style.top=y+'px';if(!aOn)return;const {cx,cy,rad}=aCenter();const dx=x-cx,dy=y-cy;if(Math.hypot(dx,dy)<rad*.55){aPrev=null;return}
+ const a=Math.atan2(dy,dx);if(aPrev!==null){let d=a-aPrev;if(d>Math.PI)d-=6.283;if(d<-Math.PI)d+=6.283;aAcc+=d}aPrev=a;
+ const rounds=Math.min(3,Math.floor(Math.abs(aAcc)/6.283));$('#aProg').textContent=`Aarti: round ${rounds} of 3`;
+ if(rounds>=3)endAarti()}
+function aPt(e){const r=$('#stage').getBoundingClientRect();movePlate(e.clientX-r.left,e.clientY-r.top)}
+$('#stage').addEventListener('pointermove',e=>{if(aOn&&!aAutoT)aPt(e)});
+$('#stage').addEventListener('pointerdown',e=>{if(aOn&&!aAutoT)aPt(e)});
+$('#aAuto').addEventListener('click',()=>{if(aAutoT)return;$('#aAuto').hidden=true;let th=0;aAutoT=setInterval(()=>{const {cx,cy,rad}=aCenter();th+=.09;movePlate(cx+Math.cos(th)*rad*1.3,cy+Math.sin(th)*rad*1.1)},30)});
+function endAarti(){aOn=false;clearInterval(aAutoT);aAutoT=null;$('#stage').classList.remove('aarti');$('#plate').hidden=true;$('#aHint').hidden=true;$('#aAuto').hidden=true;$('#aProg').textContent='Aarti complete';
+ bell(520);setTimeout(()=>bell(659),500);setTimeout(()=>bell(784),1000);dDeity.set(1.4);setTimeout(()=>dDeity.set(1),3000);$('#aBless').hidden=false;$('#aBless').focus();log('Aarti','Three rounds before the sanctum')}
+$('#aBless').addEventListener('click',()=>{const b=document.createElement('div');b.className='bless';document.body.appendChild(b);setTimeout(()=>b.remove(),3000);bell(880);toast('May the light be with you always');$('#aCtl').hidden=true;setTimeout(goNext,1600)});
+
+/* ---------- tap-to-offer flowers ---------- */
+$('.altar').addEventListener('pointerdown',e=>{if(vSel.id!=='pushpanjali')return;const nm=$('#aName').value.trim(),st=$('#aStar').value;if(!nm||st===''){$('#vErr').hidden=false;(nm?$('#aStar'):$('#aName')).focus();return}
+ const al=e.currentTarget,r=al.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,tx=r.width/2+(Math.random()-.5)*170-x,ty=r.height*.8+(Math.random()-.5)*16-y;
+ const cols=['#ee7f2d','#f6c64a','#e85a6a','#fff3e0','#c2185b'];const f=document.createElement('div');f.className='toss';f.style.left=x+'px';f.style.top=y+'px';f.style.setProperty('--tx',tx+'px');f.style.setProperty('--ty',ty+'px');
+ f.innerHTML=`<svg viewBox="-13 -13 26 26">${[0,72,144,216,288].map(a=>`<ellipse rx="4.5" ry="9" cy="-5" fill="${cols[pc%5]}" transform="rotate(${a})"/>`).join('')}<circle r="3.5" fill="#f6b23a"/></svg>`;$('#fx').appendChild(f);pc++;tick();
+ $('#pHint').textContent=`Flowers offered: ${pc} of 11`;if(pc===11){setTimeout(()=>$('#vGo').click(),900)}});
+
+/* ---------- hold to light Jyothi ---------- */
+{let hs=0,hr=0;const btn=$('#jGo'),lamp=$('#lamp');
+ const stop=()=>{cancelAnimationFrame(hr);hs=0;if(S.jDay!==today()){btn.style.setProperty('--p','0%');lamp.style.setProperty('--h',0)}};
+ const step=now=>{const p=Math.min(1,(now-hs)/1600);btn.style.setProperty('--p',(p*100).toFixed(1)+'%');lamp.style.setProperty('--h',p.toFixed(2));if(p>=1){hs=0;lightJ();conch();return}hr=requestAnimationFrame(step)};
+ btn.addEventListener('pointerdown',e=>{if(S.jDay===today())return;e.preventDefault();hs=performance.now();hr=requestAnimationFrame(step)});
+ ['pointerup','pointerleave','pointercancel'].forEach(k=>btn.addEventListener(k,()=>{if(hs)stop()}));
+ btn.addEventListener('click',e=>{if(e.detail===0)lightJ()});
+ btn.addEventListener('contextmenu',e=>e.preventDefault())}
+
+/* ---------- japa mala ---------- */
+const MANTRA=[['ॐ','Om'],['ॐ नमः शिवाय','Om Namaḥ Śivāya'],['ॐ नमो नारायणाय','Om Namo Nārāyaṇāya'],['ॐ गं गणपतये नमः','Om Gaṁ Gaṇapataye Namaḥ'],['ॐ दुं दुर्गायै नमः','Om Duṁ Durgāyai Namaḥ'],['हरे राम हरे कृष्ण','Hare Rāma Hare Kṛṣṇa'],['ॐ शान्तिः शान्तिः शान्तिः','Om Śāntiḥ Śāntiḥ Śāntiḥ']];
+S.jp=S.jp||{n:0,m:0,total:0};
+$('#jpM').innerHTML=MANTRA.map((m,i)=>`<option value="${i}">${m[0]} · ${m[1]}</option>`).join('');$('#jpM').value=S.jp.m;
+function malaBuild(){let h='';for(let i=0;i<108;i++){const a=Math.PI/2+(i+1)/109*6.283;h+=`<circle class="bead" id="bd${i}" cx="${(Math.cos(a)*140).toFixed(1)}" cy="${(Math.sin(a)*140).toFixed(1)}" r="3.6"/>`}
+ $('#mala').innerHTML=`<circle r="150" fill="url(#gHalo)" opacity=".5"/><circle r="140" fill="none" stroke="#6b3a1e"/>${h}<circle cx="0" cy="146" r="8" fill="url(#gBrass)"/><path d="M0 154v26M-5 156l5 26M5 156l-5 26" stroke="#ee7f2d" stroke-width="2"/><text id="jpN" y="-6" text-anchor="middle" font-family="Marcellus,serif" font-size="58" fill="#f1d18a">0</text><text id="jpS" y="26" text-anchor="middle" font-family="Noto Serif Devanagari,serif" font-size="20" fill="#f1d18a"></text><text id="jpT" y="50" text-anchor="middle" font-size="13" fill="#cbb48f"></text>`;malaShow()}
+function malaShow(){const n=S.jp.n;for(let i=0;i<108;i++){const b=$('#bd'+i);b.setAttribute('fill',i<n?'#f1d18a':'#9a6a3e');b.setAttribute('r',i===n-1?6:3.6)}
+ $('#jpN').textContent=n;const m=MANTRA[S.jp.m];$('#jpS').textContent=m[0];$('#jpT').textContent=m[1]+' · '+n+' / 108';$('#jpTot').textContent=S.jp.total?`Malas completed: ${S.jp.total}.`:''}
+function malaTap(){S.jp.n++;tick();if(S.jp.n>=108){S.jp.total++;malaShow();bell(520,true);setTimeout(()=>conch(true),400);award('japa');log('Japa',MANTRA[S.jp.m][1]+' · 108');toast('A full mala of 108. Hari Om.');S.jp.n=0;save();setTimeout(malaShow,1800);return}save();malaShow()}
+$('#mala').addEventListener('click',malaTap);
+$('#mala').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();malaTap()}});
+document.addEventListener('keydown',e=>{if(cur()!=='dhyana'||e.code!=='Space'||e.target.closest('input,textarea,select,button'))return;e.preventDefault();malaTap()});
+$('#jpM').addEventListener('change',e=>{S.jp.m=+e.target.value;S.jp.n=0;save();malaShow()});
+$('#jpReset').addEventListener('click',()=>{S.jp.n=0;save();malaShow()});
+malaBuild();
+
+/* ---------- breathing ---------- */
+{let on=false,tm=null,cyc=0;const bc=$('#bc'),tx=$('#bTxt');
+ const phase=(k)=>{if(!on)return;if(k===0){tx.textContent='Breathe in';bc.style.transition='transform 4s ease-in-out';bc.style.transform='scale(1.7)';tm=setTimeout(()=>phase(1),4000)}
+  else if(k===1){tx.textContent='Hold';tm=setTimeout(()=>phase(2),4000)}
+  else{tx.textContent='Breathe out';bc.style.transition='transform 6s ease-in-out';bc.style.transform='scale(1)';cyc++;$('#bCnt').textContent=`Breaths: ${cyc}.`;tm=setTimeout(()=>phase(0),6000)}};
+ $('#bGo').addEventListener('click',()=>{on=!on;$('#bGo').textContent=on?'Rest now':'Begin breathing';clearTimeout(tm);if(on){bell(392);phase(0)}else{tx.textContent='Ready';bc.style.transform='scale(1)'}})}
 
 /* ---------- boot ---------- */
 function renderAll(){applyLang();renderAlbum();renderProfile();renderTree();jState();showV();rS()}
